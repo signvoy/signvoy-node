@@ -126,7 +126,7 @@ async function example() {
   const api = new IntegrationsApi(config);
 
   const body = {
-    // 'google_drive' | 'slack'
+    // 'google_drive' | 'onedrive' | 'dropbox' | 'box' | 'slack'
     provider: provider_example,
     // StartIntegrationConnectDto
     startIntegrationConnectDto: ...,
@@ -149,7 +149,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **provider** | `google_drive`, `slack` |  | [Defaults to `undefined`] [Enum: google_drive, slack] |
+| **provider** | `google_drive`, `onedrive`, `dropbox`, `box`, `slack` |  | [Defaults to `undefined`] [Enum: google_drive, onedrive, dropbox, box, slack] |
 | **startIntegrationConnectDto** | [StartIntegrationConnectDto](StartIntegrationConnectDto.md) |  | |
 
 ### Return type
@@ -573,7 +573,7 @@ async function example() {
   const api = new IntegrationsApi(config);
 
   const body = {
-    // 'google_drive' | 'slack' (optional)
+    // 'google_drive' | 'onedrive' | 'dropbox' | 'box' | 'slack' (optional)
     provider: provider_example,
     // string (optional)
     bindingId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
@@ -598,7 +598,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **provider** | `google_drive`, `slack` |  | [Optional] [Defaults to `undefined`] [Enum: google_drive, slack] |
+| **provider** | `google_drive`, `onedrive`, `dropbox`, `box`, `slack` |  | [Optional] [Defaults to `undefined`] [Enum: google_drive, onedrive, dropbox, box, slack] |
 | **bindingId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `25`] |
 

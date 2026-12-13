@@ -75,6 +75,9 @@ export interface IntegrationJobDto {
  */
 export const IntegrationJobDtoActionEnum = {
     GOOGLE_DRIVE_ARCHIVE: 'google_drive.archive',
+    ONEDRIVE_ARCHIVE: 'onedrive.archive',
+    DROPBOX_ARCHIVE: 'dropbox.archive',
+    BOX_ARCHIVE: 'box.archive',
     SLACK_NOTIFY: 'slack.notify',
 } as const;
 export type IntegrationJobDtoActionEnum = typeof IntegrationJobDtoActionEnum[keyof typeof IntegrationJobDtoActionEnum];

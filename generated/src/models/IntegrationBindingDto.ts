@@ -63,6 +63,9 @@ export interface IntegrationBindingDto {
  */
 export const IntegrationBindingDtoActionEnum = {
     GOOGLE_DRIVE_ARCHIVE: 'google_drive.archive',
+    ONEDRIVE_ARCHIVE: 'onedrive.archive',
+    DROPBOX_ARCHIVE: 'dropbox.archive',
+    BOX_ARCHIVE: 'box.archive',
     SLACK_NOTIFY: 'slack.notify',
 } as const;
 export type IntegrationBindingDtoActionEnum = typeof IntegrationBindingDtoActionEnum[keyof typeof IntegrationBindingDtoActionEnum];

@@ -62,6 +62,9 @@ export interface CompleteIntegrationConnectResponseDto {
  */
 export const CompleteIntegrationConnectResponseDtoProviderEnum = {
     GOOGLE_DRIVE: 'google_drive',
+    ONEDRIVE: 'onedrive',
+    DROPBOX: 'dropbox',
+    BOX: 'box',
     SLACK: 'slack',
 } as const;
 export type CompleteIntegrationConnectResponseDtoProviderEnum = typeof CompleteIntegrationConnectResponseDtoProviderEnum[keyof typeof CompleteIntegrationConnectResponseDtoProviderEnum];

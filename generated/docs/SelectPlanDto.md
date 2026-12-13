@@ -9,6 +9,7 @@ Name | Type
 `plan` | string
 `interval` | string
 `seats` | number
+`affiliateReferral` | string
 
 ## Example
 
@@ -20,6 +21,7 @@ const example = {
   "plan": pro,
   "interval": month,
   "seats": 10,
+  "affiliateReferral": null,
 } satisfies SelectPlanDto
 
 console.log(example)

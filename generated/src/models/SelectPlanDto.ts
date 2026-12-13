@@ -31,6 +31,10 @@ export interface SelectPlanDto {
      * Total seats to buy, including the ones the plan already bundles — the same number the dashboard displays. Omit it to buy exactly what the plan bundles, or what the account already occupies if that is more. Values below the seats currently in use are raised to that floor.
      */
     seats?: number;
+    /**
+     * Optional Partners affiliate referral token (`slug.clickId` or `slug`).
+     */
+    affiliateReferral?: string;
 }
 
 
@@ -75,6 +79,7 @@ export function SelectPlanDtoFromJSONTyped(json: any, ignoreDiscriminator: boole
         'plan': json['plan'],
         'interval': json['interval'],
         'seats': json['seats'] == null ? undefined : json['seats'],
+        'affiliateReferral': json['affiliateReferral'] == null ? undefined : json['affiliateReferral'],
     };
 }
 
@@ -92,6 +97,7 @@ export function SelectPlanDtoToJSONTyped(value?: SelectPlanDto | null, ignoreDis
         'plan': value['plan'],
         'interval': value['interval'],
         'seats': value['seats'],
+        'affiliateReferral': value['affiliateReferral'],
     };
 }
 

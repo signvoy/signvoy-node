@@ -31,6 +31,10 @@ export interface AnonymousCheckoutDto {
      * Total seats to buy, including the ones the plan bundles. Omit it to buy exactly what the plan bundles. Values below that are raised to it.
      */
     seats?: number;
+    /**
+     * Optional Partners affiliate referral token (`slug.clickId` or `slug`).
+     */
+    affiliateReferral?: string;
 }
 
 
@@ -75,6 +79,7 @@ export function AnonymousCheckoutDtoFromJSONTyped(json: any, ignoreDiscriminator
         'plan': json['plan'],
         'interval': json['interval'],
         'seats': json['seats'] == null ? undefined : json['seats'],
+        'affiliateReferral': json['affiliateReferral'] == null ? undefined : json['affiliateReferral'],
     };
 }
 
@@ -92,6 +97,7 @@ export function AnonymousCheckoutDtoToJSONTyped(value?: AnonymousCheckoutDto | n
         'plan': value['plan'],
         'interval': value['interval'],
         'seats': value['seats'],
+        'affiliateReferral': value['affiliateReferral'],
     };
 }
 

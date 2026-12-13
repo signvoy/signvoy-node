@@ -1001,6 +1001,9 @@ export class IntegrationsApi extends runtime.BaseAPI {
  */
 export const IntegrationsConnectProviderEnum = {
     GOOGLE_DRIVE: 'google_drive',
+    ONEDRIVE: 'onedrive',
+    DROPBOX: 'dropbox',
+    BOX: 'box',
     SLACK: 'slack',
 } as const;
 export type IntegrationsConnectProviderEnum = typeof IntegrationsConnectProviderEnum[keyof typeof IntegrationsConnectProviderEnum];
@@ -1009,6 +1012,9 @@ export type IntegrationsConnectProviderEnum = typeof IntegrationsConnectProvider
  */
 export const IntegrationsListJobsProviderEnum = {
     GOOGLE_DRIVE: 'google_drive',
+    ONEDRIVE: 'onedrive',
+    DROPBOX: 'dropbox',
+    BOX: 'box',
     SLACK: 'slack',
 } as const;
 export type IntegrationsListJobsProviderEnum = typeof IntegrationsListJobsProviderEnum[keyof typeof IntegrationsListJobsProviderEnum];

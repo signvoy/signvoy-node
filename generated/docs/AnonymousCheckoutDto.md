@@ -9,6 +9,7 @@ Name | Type
 `plan` | string
 `interval` | string
 `seats` | number
+`affiliateReferral` | string
 
 ## Example
 
@@ -20,6 +21,7 @@ const example = {
   "plan": team,
   "interval": month,
   "seats": 10,
+  "affiliateReferral": null,
 } satisfies AnonymousCheckoutDto
 
 console.log(example)

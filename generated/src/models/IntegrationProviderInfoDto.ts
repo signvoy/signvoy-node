@@ -66,6 +66,9 @@ export interface IntegrationProviderInfoDto {
  */
 export const IntegrationProviderInfoDtoProviderEnum = {
     GOOGLE_DRIVE: 'google_drive',
+    ONEDRIVE: 'onedrive',
+    DROPBOX: 'dropbox',
+    BOX: 'box',
     SLACK: 'slack',
 } as const;
 export type IntegrationProviderInfoDtoProviderEnum = typeof IntegrationProviderInfoDtoProviderEnum[keyof typeof IntegrationProviderInfoDtoProviderEnum];
