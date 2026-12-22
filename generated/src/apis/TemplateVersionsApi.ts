@@ -53,6 +53,13 @@ export interface TemplateVersionsListVersionsRequest {
     templateId: string;
 }
 
+export interface TemplateVersionsPresignDraftPdfUploadRequest {
+    /**
+     * 
+     */
+    templateId: string;
+}
+
 export interface TemplateVersionsPublishRequest {
     /**
      * 
@@ -360,6 +367,64 @@ export class TemplateVersionsApi extends runtime.BaseAPI {
      */
     async templateVersionsListVersions(requestParameters: TemplateVersionsListVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.templateVersionsListVersionsRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for templateVersionsPresignDraftPdfUpload without sending the request
+     */
+    async templateVersionsPresignDraftPdfUploadRequestOpts(requestParameters: TemplateVersionsPresignDraftPdfUploadRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['templateId'] == null) {
+            throw new runtime.RequiredError(
+                'templateId',
+                'Required parameter "templateId" was null or undefined when calling templateVersionsPresignDraftPdfUpload().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/templates/{templateId}/draft/pdf-upload`;
+        urlPath = urlPath.replace('{templateId}', encodeURIComponent(String(requestParameters['templateId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Returns a presigned PUT URL for a key that belongs to the draft alone, so the published version\'s PDF is never overwritten. After uploading, PATCH the draft with `pdfReplaced: true` to point it at the new file.
+     * Presign an upload for a replacement draft PDF
+     */
+    async templateVersionsPresignDraftPdfUploadRaw(requestParameters: TemplateVersionsPresignDraftPdfUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.templateVersionsPresignDraftPdfUploadRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Returns a presigned PUT URL for a key that belongs to the draft alone, so the published version\'s PDF is never overwritten. After uploading, PATCH the draft with `pdfReplaced: true` to point it at the new file.
+     * Presign an upload for a replacement draft PDF
+     */
+    async templateVersionsPresignDraftPdfUpload(requestParameters: TemplateVersionsPresignDraftPdfUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.templateVersionsPresignDraftPdfUploadRaw(requestParameters, initOverrides);
     }
 
     /**

@@ -144,6 +144,7 @@ All URIs are relative to *https://api.signvoy.com*
 *TemplateVersionsApi* | [**templateVersionsFindOne**](docs/TemplateVersionsApi.md#templateversionsfindone) | **GET** /v1/templates/{templateId}/versions/{versionId} | Get a specific version (read-only)
 *TemplateVersionsApi* | [**templateVersionsGetDraft**](docs/TemplateVersionsApi.md#templateversionsgetdraft) | **GET** /v1/templates/{templateId}/draft | Get current draft version
 *TemplateVersionsApi* | [**templateVersionsListVersions**](docs/TemplateVersionsApi.md#templateversionslistversions) | **GET** /v1/templates/{templateId}/versions | List all published + draft versions
+*TemplateVersionsApi* | [**templateVersionsPresignDraftPdfUpload**](docs/TemplateVersionsApi.md#templateversionspresigndraftpdfupload) | **POST** /v1/templates/{templateId}/draft/pdf-upload | Presign an upload for a replacement draft PDF
 *TemplateVersionsApi* | [**templateVersionsPublish**](docs/TemplateVersionsApi.md#templateversionspublish) | **POST** /v1/templates/{templateId}/draft/publish | Publish the draft
 *TemplateVersionsApi* | [**templateVersionsUpsertDraft**](docs/TemplateVersionsApi.md#templateversionsupsertdraft) | **PATCH** /v1/templates/{templateId}/draft | Upsert draft content
 *TemplatesApi* | [**templatesArchive**](docs/TemplatesApi.md#templatesarchive) | **POST** /v1/templates/{id}/archive | Archive template

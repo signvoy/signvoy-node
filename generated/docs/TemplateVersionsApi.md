@@ -9,6 +9,7 @@ All URIs are relative to *https://api.signvoy.com*
 | [**templateVersionsFindOne**](TemplateVersionsApi.md#templateversionsfindone) | **GET** /v1/templates/{templateId}/versions/{versionId} | Get a specific version (read-only) |
 | [**templateVersionsGetDraft**](TemplateVersionsApi.md#templateversionsgetdraft) | **GET** /v1/templates/{templateId}/draft | Get current draft version |
 | [**templateVersionsListVersions**](TemplateVersionsApi.md#templateversionslistversions) | **GET** /v1/templates/{templateId}/versions | List all published + draft versions |
+| [**templateVersionsPresignDraftPdfUpload**](TemplateVersionsApi.md#templateversionspresigndraftpdfupload) | **POST** /v1/templates/{templateId}/draft/pdf-upload | Presign an upload for a replacement draft PDF |
 | [**templateVersionsPublish**](TemplateVersionsApi.md#templateversionspublish) | **POST** /v1/templates/{templateId}/draft/publish | Publish the draft |
 | [**templateVersionsUpsertDraft**](TemplateVersionsApi.md#templateversionsupsertdraft) | **PATCH** /v1/templates/{templateId}/draft | Upsert draft content |
 
@@ -370,6 +371,79 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## templateVersionsPresignDraftPdfUpload
+
+> templateVersionsPresignDraftPdfUpload(templateId)
+
+Presign an upload for a replacement draft PDF
+
+Returns a presigned PUT URL for a key that belongs to the draft alone, so the published version\&#39;s PDF is never overwritten. After uploading, PATCH the draft with &#x60;pdfReplaced: true&#x60; to point it at the new file.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  TemplateVersionsApi,
+} from '@signvoy/node';
+import type { TemplateVersionsPresignDraftPdfUploadRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new TemplateVersionsApi(config);
+
+  const body = {
+    // string
+    templateId: templateId_example,
+  } satisfies TemplateVersionsPresignDraftPdfUploadRequest;
+
+  try {
+    const data = await api.templateVersionsPresignDraftPdfUpload(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **templateId** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
