@@ -14,10 +14,30 @@
 
 import * as runtime from '../runtime';
 import {
+    type AttachmentDownloadDto,
+    AttachmentDownloadDtoFromJSON,
+    AttachmentDownloadDtoToJSON,
+} from '../models/AttachmentDownloadDto';
+import {
+    type AttachmentDto,
+    AttachmentDtoFromJSON,
+    AttachmentDtoToJSON,
+} from '../models/AttachmentDto';
+import {
+    type AttachmentUploadSlotDto,
+    AttachmentUploadSlotDtoFromJSON,
+    AttachmentUploadSlotDtoToJSON,
+} from '../models/AttachmentUploadSlotDto';
+import {
     type DeclineDto,
     DeclineDtoFromJSON,
     DeclineDtoToJSON,
 } from '../models/DeclineDto';
+import {
+    type RequestAttachmentUploadDto,
+    RequestAttachmentUploadDtoFromJSON,
+    RequestAttachmentUploadDtoToJSON,
+} from '../models/RequestAttachmentUploadDto';
 import {
     type SaveDraftDto,
     SaveDraftDtoFromJSON,
@@ -28,6 +48,57 @@ import {
     SubmitSigningDtoFromJSON,
     SubmitSigningDtoToJSON,
 } from '../models/SubmitSigningDto';
+
+export interface SignerAttachmentsConfirmUploadRequest {
+    /**
+     * Attachment UUID
+     */
+    attachmentId: string;
+    /**
+     * Unique signing token sent to recipient
+     */
+    token: string;
+}
+
+export interface SignerAttachmentsDownloadOwnRequest {
+    /**
+     * Attachment UUID
+     */
+    attachmentId: string;
+    /**
+     * Unique signing token sent to recipient
+     */
+    token: string;
+}
+
+export interface SignerAttachmentsListOwnRequest {
+    /**
+     * Unique signing token sent to recipient
+     */
+    token: string;
+}
+
+export interface SignerAttachmentsRemoveUploadRequest {
+    /**
+     * Attachment UUID
+     */
+    attachmentId: string;
+    /**
+     * Unique signing token sent to recipient
+     */
+    token: string;
+}
+
+export interface SignerAttachmentsRequestUploadRequest {
+    /**
+     * Unique signing token sent to recipient
+     */
+    token: string;
+    /**
+     * 
+     */
+    requestAttachmentUploadDto: RequestAttachmentUploadDto;
+}
 
 export interface SigningDeclineRequest {
     /**
@@ -87,6 +158,274 @@ export interface SigningSubmitRequest {
  * 
  */
 export class SigningApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for signerAttachmentsConfirmUpload without sending the request
+     */
+    async signerAttachmentsConfirmUploadRequestOpts(requestParameters: SignerAttachmentsConfirmUploadRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['attachmentId'] == null) {
+            throw new runtime.RequiredError(
+                'attachmentId',
+                'Required parameter "attachmentId" was null or undefined when calling signerAttachmentsConfirmUpload().'
+            );
+        }
+
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling signerAttachmentsConfirmUpload().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/v1/sign/{token}/attachments/{attachmentId}/confirm`;
+        urlPath = urlPath.replace('{attachmentId}', encodeURIComponent(String(requestParameters['attachmentId'])));
+        urlPath = urlPath.replace('{token}', encodeURIComponent(String(requestParameters['token'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Reads the uploaded object back, checks its size and leading bytes against the declared type, records its SHA-256 and marks it confirmed. A file that fails a check is deleted. Idempotent once confirmed.
+     * Confirm an attachment upload
+     */
+    async signerAttachmentsConfirmUploadRaw(requestParameters: SignerAttachmentsConfirmUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentDto>> {
+        const requestOptions = await this.signerAttachmentsConfirmUploadRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AttachmentDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Reads the uploaded object back, checks its size and leading bytes against the declared type, records its SHA-256 and marks it confirmed. A file that fails a check is deleted. Idempotent once confirmed.
+     * Confirm an attachment upload
+     */
+    async signerAttachmentsConfirmUpload(requestParameters: SignerAttachmentsConfirmUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentDto> {
+        const response = await this.signerAttachmentsConfirmUploadRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for signerAttachmentsDownloadOwn without sending the request
+     */
+    async signerAttachmentsDownloadOwnRequestOpts(requestParameters: SignerAttachmentsDownloadOwnRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['attachmentId'] == null) {
+            throw new runtime.RequiredError(
+                'attachmentId',
+                'Required parameter "attachmentId" was null or undefined when calling signerAttachmentsDownloadOwn().'
+            );
+        }
+
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling signerAttachmentsDownloadOwn().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/v1/sign/{token}/attachments/{attachmentId}/download`;
+        urlPath = urlPath.replace('{attachmentId}', encodeURIComponent(String(requestParameters['attachmentId'])));
+        urlPath = urlPath.replace('{token}', encodeURIComponent(String(requestParameters['token'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * A presigned link, valid for 5 minutes, that downloads one of your own confirmed files. Available until you submit.
+     * Download one of your attachments
+     */
+    async signerAttachmentsDownloadOwnRaw(requestParameters: SignerAttachmentsDownloadOwnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentDownloadDto>> {
+        const requestOptions = await this.signerAttachmentsDownloadOwnRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AttachmentDownloadDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * A presigned link, valid for 5 minutes, that downloads one of your own confirmed files. Available until you submit.
+     * Download one of your attachments
+     */
+    async signerAttachmentsDownloadOwn(requestParameters: SignerAttachmentsDownloadOwnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentDownloadDto> {
+        const response = await this.signerAttachmentsDownloadOwnRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for signerAttachmentsListOwn without sending the request
+     */
+    async signerAttachmentsListOwnRequestOpts(requestParameters: SignerAttachmentsListOwnRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling signerAttachmentsListOwn().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/v1/sign/{token}/attachments`;
+        urlPath = urlPath.replace('{token}', encodeURIComponent(String(requestParameters['token'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Your own pending and confirmed uploads on this document. Other recipients\' files are never listed.
+     * List your attachments
+     */
+    async signerAttachmentsListOwnRaw(requestParameters: SignerAttachmentsListOwnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AttachmentDto>>> {
+        const requestOptions = await this.signerAttachmentsListOwnRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(AttachmentDtoFromJSON));
+    }
+
+    /**
+     * Your own pending and confirmed uploads on this document. Other recipients\' files are never listed.
+     * List your attachments
+     */
+    async signerAttachmentsListOwn(requestParameters: SignerAttachmentsListOwnRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AttachmentDto>> {
+        const response = await this.signerAttachmentsListOwnRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for signerAttachmentsRemoveUpload without sending the request
+     */
+    async signerAttachmentsRemoveUploadRequestOpts(requestParameters: SignerAttachmentsRemoveUploadRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['attachmentId'] == null) {
+            throw new runtime.RequiredError(
+                'attachmentId',
+                'Required parameter "attachmentId" was null or undefined when calling signerAttachmentsRemoveUpload().'
+            );
+        }
+
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling signerAttachmentsRemoveUpload().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/v1/sign/{token}/attachments/{attachmentId}`;
+        urlPath = urlPath.replace('{attachmentId}', encodeURIComponent(String(requestParameters['attachmentId'])));
+        urlPath = urlPath.replace('{token}', encodeURIComponent(String(requestParameters['token'])));
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Withdraws one of your files before you submit and deletes it from storage. Idempotent.
+     * Remove an attachment
+     */
+    async signerAttachmentsRemoveUploadRaw(requestParameters: SignerAttachmentsRemoveUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.signerAttachmentsRemoveUploadRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Withdraws one of your files before you submit and deletes it from storage. Idempotent.
+     * Remove an attachment
+     */
+    async signerAttachmentsRemoveUpload(requestParameters: SignerAttachmentsRemoveUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.signerAttachmentsRemoveUploadRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for signerAttachmentsRequestUpload without sending the request
+     */
+    async signerAttachmentsRequestUploadRequestOpts(requestParameters: SignerAttachmentsRequestUploadRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling signerAttachmentsRequestUpload().'
+            );
+        }
+
+        if (requestParameters['requestAttachmentUploadDto'] == null) {
+            throw new runtime.RequiredError(
+                'requestAttachmentUploadDto',
+                'Required parameter "requestAttachmentUploadDto" was null or undefined when calling signerAttachmentsRequestUpload().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/v1/sign/{token}/attachments`;
+        urlPath = urlPath.replace('{token}', encodeURIComponent(String(requestParameters['token'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RequestAttachmentUploadDtoToJSON(requestParameters['requestAttachmentUploadDto']),
+        };
+    }
+
+    /**
+     * Checks the field, the per-field file count (5), the size (10 MB) and the type (PDF, PNG, JPG or DOCX), records a pending upload and returns a presigned PUT URL that accepts exactly the declared number of bytes. Call the confirm route once the upload finishes.
+     * Request an attachment upload slot
+     */
+    async signerAttachmentsRequestUploadRaw(requestParameters: SignerAttachmentsRequestUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentUploadSlotDto>> {
+        const requestOptions = await this.signerAttachmentsRequestUploadRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AttachmentUploadSlotDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Checks the field, the per-field file count (5), the size (10 MB) and the type (PDF, PNG, JPG or DOCX), records a pending upload and returns a presigned PUT URL that accepts exactly the declared number of bytes. Call the confirm route once the upload finishes.
+     * Request an attachment upload slot
+     */
+    async signerAttachmentsRequestUpload(requestParameters: SignerAttachmentsRequestUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentUploadSlotDto> {
+        const response = await this.signerAttachmentsRequestUploadRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for signingDecline without sending the request

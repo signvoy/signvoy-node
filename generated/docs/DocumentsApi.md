@@ -4,6 +4,8 @@ All URIs are relative to *https://api.signvoy.com*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**documentAttachmentsDownload**](DocumentsApi.md#documentattachmentsdownload) | **GET** /v1/documents/{id}/attachments/{attachmentId}/download | Download an attachment |
+| [**documentAttachmentsList**](DocumentsApi.md#documentattachmentslist) | **GET** /v1/documents/{id}/attachments | List a document\&#39;s attachments |
 | [**documentsAudit**](DocumentsApi.md#documentsaudit) | **GET** /v1/documents/{id}/audit | Get document audit trail |
 | [**documentsCertificate**](DocumentsApi.md#documentscertificate) | **GET** /v1/documents/{id}/certificate | Get certificate of completion URL |
 | [**documentsCreate**](DocumentsApi.md#documentscreate) | **POST** /v1/documents | Create a new document |
@@ -17,6 +19,164 @@ All URIs are relative to *https://api.signvoy.com*
 | [**documentsUpdate**](DocumentsApi.md#documentsupdate) | **PATCH** /v1/documents/{id} | Update document |
 | [**documentsVoidDoc**](DocumentsApi.md#documentsvoiddoc) | **POST** /v1/documents/{id}/void | Void document |
 
+
+
+## documentAttachmentsDownload
+
+> AttachmentDownloadDto documentAttachmentsDownload(attachmentId, id)
+
+Download an attachment
+
+A presigned link, valid for 5 minutes, that downloads the file with its original name. Uploads are not virus-scanned.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DocumentsApi,
+} from '@signvoy/node';
+import type { DocumentAttachmentsDownloadRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // Configure HTTP bearer authorization: api-key
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new DocumentsApi(config);
+
+  const body = {
+    // string | Attachment UUID
+    attachmentId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Document UUID
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies DocumentAttachmentsDownloadRequest;
+
+  try {
+    const data = await api.documentAttachmentsDownload(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **attachmentId** | `string` | Attachment UUID | [Defaults to `undefined`] |
+| **id** | `string` | Document UUID | [Defaults to `undefined`] |
+
+### Return type
+
+[**AttachmentDownloadDto**](AttachmentDownloadDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **400** | Malformed attachment id |  -  |
+| **403** | Forbidden - Not the document owner |  -  |
+| **404** | Document or attachment not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## documentAttachmentsList
+
+> DocumentAttachmentsDto documentAttachmentsList(id)
+
+List a document\&#39;s attachments
+
+Files that signers attached and submitted, grouped by recipient in signing order. Files of a recipient who has not finished yet are not listed. Uploads are not virus-scanned.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DocumentsApi,
+} from '@signvoy/node';
+import type { DocumentAttachmentsListRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // Configure HTTP bearer authorization: api-key
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new DocumentsApi(config);
+
+  const body = {
+    // string | Document UUID
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies DocumentAttachmentsListRequest;
+
+  try {
+    const data = await api.documentAttachmentsList(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | Document UUID | [Defaults to `undefined`] |
+
+### Return type
+
+[**DocumentAttachmentsDto**](DocumentAttachmentsDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **403** | Forbidden - Not the document owner |  -  |
+| **404** | Document not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
 ## documentsAudit

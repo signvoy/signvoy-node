@@ -81,6 +81,8 @@ All URIs are relative to *https://api.signvoy.com*
 *ContactsApi* | [**contactsRemove**](docs/ContactsApi.md#contactsremove) | **DELETE** /v1/contacts/{id} | Delete a contact permanently
 *ContactsApi* | [**contactsSearch**](docs/ContactsApi.md#contactssearch) | **GET** /v1/contacts/search | Search contacts for a recipient picker
 *ContactsApi* | [**contactsUpdate**](docs/ContactsApi.md#contactsupdate) | **PATCH** /v1/contacts/{id} | Update, archive or restore a contact
+*DocumentsApi* | [**documentAttachmentsDownload**](docs/DocumentsApi.md#documentattachmentsdownload) | **GET** /v1/documents/{id}/attachments/{attachmentId}/download | Download an attachment
+*DocumentsApi* | [**documentAttachmentsList**](docs/DocumentsApi.md#documentattachmentslist) | **GET** /v1/documents/{id}/attachments | List a document\&#39;s attachments
 *DocumentsApi* | [**documentsAudit**](docs/DocumentsApi.md#documentsaudit) | **GET** /v1/documents/{id}/audit | Get document audit trail
 *DocumentsApi* | [**documentsCertificate**](docs/DocumentsApi.md#documentscertificate) | **GET** /v1/documents/{id}/certificate | Get certificate of completion URL
 *DocumentsApi* | [**documentsCreate**](docs/DocumentsApi.md#documentscreate) | **POST** /v1/documents | Create a new document
@@ -122,6 +124,11 @@ All URIs are relative to *https://api.signvoy.com*
 *SignaturesApi* | [**userSignaturesList**](docs/SignaturesApi.md#usersignatureslist) | **GET** /v1/users/me/signatures | List the current user\&#39;s saved signatures
 *SignaturesApi* | [**userSignaturesRemove**](docs/SignaturesApi.md#usersignaturesremove) | **DELETE** /v1/users/me/signatures/{id} | Delete a signature
 *SignaturesApi* | [**userSignaturesUpdate**](docs/SignaturesApi.md#usersignaturesupdate) | **PATCH** /v1/users/me/signatures/{id} | Update a signature
+*SigningApi* | [**signerAttachmentsConfirmUpload**](docs/SigningApi.md#signerattachmentsconfirmupload) | **POST** /v1/sign/{token}/attachments/{attachmentId}/confirm | Confirm an attachment upload
+*SigningApi* | [**signerAttachmentsDownloadOwn**](docs/SigningApi.md#signerattachmentsdownloadown) | **GET** /v1/sign/{token}/attachments/{attachmentId}/download | Download one of your attachments
+*SigningApi* | [**signerAttachmentsListOwn**](docs/SigningApi.md#signerattachmentslistown) | **GET** /v1/sign/{token}/attachments | List your attachments
+*SigningApi* | [**signerAttachmentsRemoveUpload**](docs/SigningApi.md#signerattachmentsremoveupload) | **DELETE** /v1/sign/{token}/attachments/{attachmentId} | Remove an attachment
+*SigningApi* | [**signerAttachmentsRequestUpload**](docs/SigningApi.md#signerattachmentsrequestupload) | **POST** /v1/sign/{token}/attachments | Request an attachment upload slot
 *SigningApi* | [**signingDecline**](docs/SigningApi.md#signingdecline) | **POST** /v1/sign/{token}/decline | Decline to sign
 *SigningApi* | [**signingDocumentUrl**](docs/SigningApi.md#signingdocumenturl) | **GET** /v1/sign/{token}/document | Get a download link for the document
 *SigningApi* | [**signingGetContext**](docs/SigningApi.md#signinggetcontext) | **GET** /v1/sign/{token} | Get signing context
@@ -179,6 +186,9 @@ All URIs are relative to *https://api.signvoy.com*
 - [AnonymousCheckoutDto](docs/AnonymousCheckoutDto.md)
 - [AnonymousCheckoutStatusDto](docs/AnonymousCheckoutStatusDto.md)
 - [ApiKeyDto](docs/ApiKeyDto.md)
+- [AttachmentDownloadDto](docs/AttachmentDownloadDto.md)
+- [AttachmentDto](docs/AttachmentDto.md)
+- [AttachmentUploadSlotDto](docs/AttachmentUploadSlotDto.md)
 - [AuditEventDto](docs/AuditEventDto.md)
 - [BillingDocumentsDto](docs/BillingDocumentsDto.md)
 - [BillingFeaturesDto](docs/BillingFeaturesDto.md)
@@ -207,6 +217,8 @@ All URIs are relative to *https://api.signvoy.com*
 - [CreateWorkspaceDto](docs/CreateWorkspaceDto.md)
 - [CreatedApiKeyDto](docs/CreatedApiKeyDto.md)
 - [DeclineDto](docs/DeclineDto.md)
+- [DocumentAttachmentDto](docs/DocumentAttachmentDto.md)
+- [DocumentAttachmentsDto](docs/DocumentAttachmentsDto.md)
 - [DocumentDto](docs/DocumentDto.md)
 - [DocumentDtoPreviewPinsInner](docs/DocumentDtoPreviewPinsInner.md)
 - [DocumentDtoSendBlockersInner](docs/DocumentDtoSendBlockersInner.md)
@@ -231,6 +243,7 @@ All URIs are relative to *https://api.signvoy.com*
 - [PreferenceChangeDto](docs/PreferenceChangeDto.md)
 - [PreferencesResponseDto](docs/PreferencesResponseDto.md)
 - [ReminderSettingsDto](docs/ReminderSettingsDto.md)
+- [RequestAttachmentUploadDto](docs/RequestAttachmentUploadDto.md)
 - [SaveDraftDto](docs/SaveDraftDto.md)
 - [SelectPlanDto](docs/SelectPlanDto.md)
 - [SlackChannelDto](docs/SlackChannelDto.md)

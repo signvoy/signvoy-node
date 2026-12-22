@@ -4,6 +4,11 @@ All URIs are relative to *https://api.signvoy.com*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**signerAttachmentsConfirmUpload**](SigningApi.md#signerattachmentsconfirmupload) | **POST** /v1/sign/{token}/attachments/{attachmentId}/confirm | Confirm an attachment upload |
+| [**signerAttachmentsDownloadOwn**](SigningApi.md#signerattachmentsdownloadown) | **GET** /v1/sign/{token}/attachments/{attachmentId}/download | Download one of your attachments |
+| [**signerAttachmentsListOwn**](SigningApi.md#signerattachmentslistown) | **GET** /v1/sign/{token}/attachments | List your attachments |
+| [**signerAttachmentsRemoveUpload**](SigningApi.md#signerattachmentsremoveupload) | **DELETE** /v1/sign/{token}/attachments/{attachmentId} | Remove an attachment |
+| [**signerAttachmentsRequestUpload**](SigningApi.md#signerattachmentsrequestupload) | **POST** /v1/sign/{token}/attachments | Request an attachment upload slot |
 | [**signingDecline**](SigningApi.md#signingdecline) | **POST** /v1/sign/{token}/decline | Decline to sign |
 | [**signingDocumentUrl**](SigningApi.md#signingdocumenturl) | **GET** /v1/sign/{token}/document | Get a download link for the document |
 | [**signingGetContext**](SigningApi.md#signinggetcontext) | **GET** /v1/sign/{token} | Get signing context |
@@ -11,6 +16,374 @@ All URIs are relative to *https://api.signvoy.com*
 | [**signingSaveDraft**](SigningApi.md#signingsavedraft) | **POST** /v1/sign/{token}/draft | Save draft |
 | [**signingSubmit**](SigningApi.md#signingsubmit) | **POST** /v1/sign/{token}/submit | Submit signature |
 
+
+
+## signerAttachmentsConfirmUpload
+
+> AttachmentDto signerAttachmentsConfirmUpload(attachmentId, token)
+
+Confirm an attachment upload
+
+Reads the uploaded object back, checks its size and leading bytes against the declared type, records its SHA-256 and marks it confirmed. A file that fails a check is deleted. Idempotent once confirmed.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SigningApi,
+} from '@signvoy/node';
+import type { SignerAttachmentsConfirmUploadRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const api = new SigningApi();
+
+  const body = {
+    // string | Attachment UUID
+    attachmentId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Unique signing token sent to recipient
+    token: token_example,
+  } satisfies SignerAttachmentsConfirmUploadRequest;
+
+  try {
+    const data = await api.signerAttachmentsConfirmUpload(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **attachmentId** | `string` | Attachment UUID | [Defaults to `undefined`] |
+| **token** | `string` | Unique signing token sent to recipient | [Defaults to `undefined`] |
+
+### Return type
+
+[**AttachmentDto**](AttachmentDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **400** | Malformed attachment id |  -  |
+| **401** | Invalid or expired signing token |  -  |
+| **404** | No such attachment of yours |  -  |
+| **409** | &#x60;ATTACHMENTS_CLOSED&#x60; |  -  |
+| **422** | &#x60;ATTACHMENT_UPLOAD_INVALID&#x60; (not uploaded yet, or wrong size), &#x60;ATTACHMENT_TOO_LARGE&#x60; or &#x60;ATTACHMENT_TYPE_NOT_ALLOWED&#x60; |  -  |
+| **429** | Too many requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## signerAttachmentsDownloadOwn
+
+> AttachmentDownloadDto signerAttachmentsDownloadOwn(attachmentId, token)
+
+Download one of your attachments
+
+A presigned link, valid for 5 minutes, that downloads one of your own confirmed files. Available until you submit.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SigningApi,
+} from '@signvoy/node';
+import type { SignerAttachmentsDownloadOwnRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const api = new SigningApi();
+
+  const body = {
+    // string | Attachment UUID
+    attachmentId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Unique signing token sent to recipient
+    token: token_example,
+  } satisfies SignerAttachmentsDownloadOwnRequest;
+
+  try {
+    const data = await api.signerAttachmentsDownloadOwn(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **attachmentId** | `string` | Attachment UUID | [Defaults to `undefined`] |
+| **token** | `string` | Unique signing token sent to recipient | [Defaults to `undefined`] |
+
+### Return type
+
+[**AttachmentDownloadDto**](AttachmentDownloadDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **400** | Malformed attachment id |  -  |
+| **401** | Invalid or expired signing token |  -  |
+| **404** | No such confirmed attachment of yours |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## signerAttachmentsListOwn
+
+> Array&lt;AttachmentDto&gt; signerAttachmentsListOwn(token)
+
+List your attachments
+
+Your own pending and confirmed uploads on this document. Other recipients\&#39; files are never listed.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SigningApi,
+} from '@signvoy/node';
+import type { SignerAttachmentsListOwnRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const api = new SigningApi();
+
+  const body = {
+    // string | Unique signing token sent to recipient
+    token: token_example,
+  } satisfies SignerAttachmentsListOwnRequest;
+
+  try {
+    const data = await api.signerAttachmentsListOwn(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **token** | `string` | Unique signing token sent to recipient | [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;AttachmentDto&gt;**](AttachmentDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **401** | Invalid or expired signing token |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## signerAttachmentsRemoveUpload
+
+> signerAttachmentsRemoveUpload(attachmentId, token)
+
+Remove an attachment
+
+Withdraws one of your files before you submit and deletes it from storage. Idempotent.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SigningApi,
+} from '@signvoy/node';
+import type { SignerAttachmentsRemoveUploadRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const api = new SigningApi();
+
+  const body = {
+    // string | Attachment UUID
+    attachmentId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Unique signing token sent to recipient
+    token: token_example,
+  } satisfies SignerAttachmentsRemoveUploadRequest;
+
+  try {
+    const data = await api.signerAttachmentsRemoveUpload(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **attachmentId** | `string` | Attachment UUID | [Defaults to `undefined`] |
+| **token** | `string` | Unique signing token sent to recipient | [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | Removed |  -  |
+| **400** | Malformed attachment id |  -  |
+| **401** | Invalid or expired signing token |  -  |
+| **404** | No such attachment of yours |  -  |
+| **409** | &#x60;ATTACHMENTS_CLOSED&#x60; |  -  |
+| **429** | Too many requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## signerAttachmentsRequestUpload
+
+> AttachmentUploadSlotDto signerAttachmentsRequestUpload(token, requestAttachmentUploadDto)
+
+Request an attachment upload slot
+
+Checks the field, the per-field file count (5), the size (10 MB) and the type (PDF, PNG, JPG or DOCX), records a pending upload and returns a presigned PUT URL that accepts exactly the declared number of bytes. Call the confirm route once the upload finishes.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SigningApi,
+} from '@signvoy/node';
+import type { SignerAttachmentsRequestUploadRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const api = new SigningApi();
+
+  const body = {
+    // string | Unique signing token sent to recipient
+    token: token_example,
+    // RequestAttachmentUploadDto
+    requestAttachmentUploadDto: ...,
+  } satisfies SignerAttachmentsRequestUploadRequest;
+
+  try {
+    const data = await api.signerAttachmentsRequestUpload(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **token** | `string` | Unique signing token sent to recipient | [Defaults to `undefined`] |
+| **requestAttachmentUploadDto** | [RequestAttachmentUploadDto](RequestAttachmentUploadDto.md) |  | |
+
+### Return type
+
+[**AttachmentUploadSlotDto**](AttachmentUploadSlotDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** |  |  -  |
+| **400** | Malformed request body |  -  |
+| **401** | Invalid or expired signing token |  -  |
+| **403** | Recipient\&#39;s role does not permit attaching files |  -  |
+| **409** | &#x60;ATTACHMENTS_CLOSED&#x60;: the document is not out for signing, or this recipient has already finished |  -  |
+| **422** | &#x60;ATTACHMENT_FIELD_INVALID&#x60;, &#x60;TOO_MANY_ATTACHMENTS&#x60;, &#x60;ATTACHMENT_TOO_LARGE&#x60;, &#x60;ATTACHMENT_TYPE_NOT_ALLOWED&#x60; or &#x60;ATTACHMENT_UPLOAD_INVALID&#x60; (empty file) |  -  |
+| **429** | Too many requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
 ## signingDecline
@@ -359,8 +732,10 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Draft saved successfully |  -  |
-| **400** | Invalid field values |  -  |
+| **400** | A value does not match the field value schema |  -  |
 | **401** | Invalid or expired signing token |  -  |
+| **413** | Request body over the signing payload limit |  -  |
+| **422** | A value is over its cap (image bytes, total image bytes, text length) or its kind does not fit its field. Values for fields that belong to another recipient, or to no field, are dropped rather than rejected. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -435,6 +810,8 @@ No authorization required
 | **401** | Invalid or expired signing token |  -  |
 | **403** | Recipient\&#39;s role does not permit signing (a CC recipient holds a read-only copy link) |  -  |
 | **409** | Document already submitted or in invalid state |  -  |
+| **413** | Request body over the signing payload limit |  -  |
+| **422** | A value is over its cap (image bytes, total image bytes, text length) or its kind does not fit its field |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

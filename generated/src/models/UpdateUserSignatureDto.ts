@@ -48,6 +48,7 @@ export interface UpdateUserSignatureDto {
 export const UpdateUserSignatureDtoSourceEnum = {
     DRAW: 'draw',
     TYPE: 'type',
+    UPLOAD: 'upload',
 } as const;
 export type UpdateUserSignatureDtoSourceEnum = typeof UpdateUserSignatureDtoSourceEnum[keyof typeof UpdateUserSignatureDtoSourceEnum];
 

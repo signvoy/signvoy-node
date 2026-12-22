@@ -7,6 +7,9 @@ docs/AgentApi.md
 docs/AnonymousCheckoutDto.md
 docs/AnonymousCheckoutStatusDto.md
 docs/ApiKeyDto.md
+docs/AttachmentDownloadDto.md
+docs/AttachmentDto.md
+docs/AttachmentUploadSlotDto.md
 docs/AuditEventDto.md
 docs/BillingApi.md
 docs/BillingDocumentsDto.md
@@ -37,6 +40,8 @@ docs/CreateWebhookDto.md
 docs/CreateWorkspaceDto.md
 docs/CreatedApiKeyDto.md
 docs/DeclineDto.md
+docs/DocumentAttachmentDto.md
+docs/DocumentAttachmentsDto.md
 docs/DocumentDto.md
 docs/DocumentDtoPreviewPinsInner.md
 docs/DocumentDtoSendBlockersInner.md
@@ -68,6 +73,7 @@ docs/NotificationsApi.md
 docs/PreferenceChangeDto.md
 docs/PreferencesResponseDto.md
 docs/ReminderSettingsDto.md
+docs/RequestAttachmentUploadDto.md
 docs/SaveDraftDto.md
 docs/SelectPlanDto.md
 docs/SignaturesApi.md
@@ -132,6 +138,9 @@ src/index.ts
 src/models/AnonymousCheckoutDto.ts
 src/models/AnonymousCheckoutStatusDto.ts
 src/models/ApiKeyDto.ts
+src/models/AttachmentDownloadDto.ts
+src/models/AttachmentDto.ts
+src/models/AttachmentUploadSlotDto.ts
 src/models/AuditEventDto.ts
 src/models/BillingDocumentsDto.ts
 src/models/BillingFeaturesDto.ts
@@ -160,6 +169,8 @@ src/models/CreateWebhookDto.ts
 src/models/CreateWorkspaceDto.ts
 src/models/CreatedApiKeyDto.ts
 src/models/DeclineDto.ts
+src/models/DocumentAttachmentDto.ts
+src/models/DocumentAttachmentsDto.ts
 src/models/DocumentDto.ts
 src/models/DocumentDtoPreviewPinsInner.ts
 src/models/DocumentDtoSendBlockersInner.ts
@@ -184,6 +195,7 @@ src/models/NotificationDto.ts
 src/models/PreferenceChangeDto.ts
 src/models/PreferencesResponseDto.ts
 src/models/ReminderSettingsDto.ts
+src/models/RequestAttachmentUploadDto.ts
 src/models/SaveDraftDto.ts
 src/models/SelectPlanDto.ts
 src/models/SlackChannelDto.ts

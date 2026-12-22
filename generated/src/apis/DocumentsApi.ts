@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type AttachmentDownloadDto,
+    AttachmentDownloadDtoFromJSON,
+    AttachmentDownloadDtoToJSON,
+} from '../models/AttachmentDownloadDto';
+import {
     type AuditEventDto,
     AuditEventDtoFromJSON,
     AuditEventDtoToJSON,
@@ -23,6 +28,11 @@ import {
     CreateDocumentDtoFromJSON,
     CreateDocumentDtoToJSON,
 } from '../models/CreateDocumentDto';
+import {
+    type DocumentAttachmentsDto,
+    DocumentAttachmentsDtoFromJSON,
+    DocumentAttachmentsDtoToJSON,
+} from '../models/DocumentAttachmentsDto';
 import {
     type DocumentDto,
     DocumentDtoFromJSON,
@@ -38,6 +48,24 @@ import {
     UrlResponseDtoFromJSON,
     UrlResponseDtoToJSON,
 } from '../models/UrlResponseDto';
+
+export interface DocumentAttachmentsDownloadRequest {
+    /**
+     * Attachment UUID
+     */
+    attachmentId: string;
+    /**
+     * Document UUID
+     */
+    id: string;
+}
+
+export interface DocumentAttachmentsListRequest {
+    /**
+     * Document UUID
+     */
+    id: string;
+}
 
 export interface DocumentsAuditRequest {
     /**
@@ -147,6 +175,148 @@ export interface DocumentsVoidDocRequest {
  * 
  */
 export class DocumentsApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for documentAttachmentsDownload without sending the request
+     */
+    async documentAttachmentsDownloadRequestOpts(requestParameters: DocumentAttachmentsDownloadRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['attachmentId'] == null) {
+            throw new runtime.RequiredError(
+                'attachmentId',
+                'Required parameter "attachmentId" was null or undefined when calling documentAttachmentsDownload().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling documentAttachmentsDownload().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/documents/{id}/attachments/{attachmentId}/download`;
+        urlPath = urlPath.replace('{attachmentId}', encodeURIComponent(String(requestParameters['attachmentId'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * A presigned link, valid for 5 minutes, that downloads the file with its original name. Uploads are not virus-scanned.
+     * Download an attachment
+     */
+    async documentAttachmentsDownloadRaw(requestParameters: DocumentAttachmentsDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentDownloadDto>> {
+        const requestOptions = await this.documentAttachmentsDownloadRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AttachmentDownloadDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * A presigned link, valid for 5 minutes, that downloads the file with its original name. Uploads are not virus-scanned.
+     * Download an attachment
+     */
+    async documentAttachmentsDownload(requestParameters: DocumentAttachmentsDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentDownloadDto> {
+        const response = await this.documentAttachmentsDownloadRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for documentAttachmentsList without sending the request
+     */
+    async documentAttachmentsListRequestOpts(requestParameters: DocumentAttachmentsListRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling documentAttachmentsList().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/documents/{id}/attachments`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Files that signers attached and submitted, grouped by recipient in signing order. Files of a recipient who has not finished yet are not listed. Uploads are not virus-scanned.
+     * List a document\'s attachments
+     */
+    async documentAttachmentsListRaw(requestParameters: DocumentAttachmentsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DocumentAttachmentsDto>> {
+        const requestOptions = await this.documentAttachmentsListRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DocumentAttachmentsDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Files that signers attached and submitted, grouped by recipient in signing order. Files of a recipient who has not finished yet are not listed. Uploads are not virus-scanned.
+     * List a document\'s attachments
+     */
+    async documentAttachmentsList(requestParameters: DocumentAttachmentsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DocumentAttachmentsDto> {
+        const response = await this.documentAttachmentsListRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for documentsAudit without sending the request
