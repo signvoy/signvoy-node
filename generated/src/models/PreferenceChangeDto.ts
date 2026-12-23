@@ -42,6 +42,9 @@ export const PreferenceChangeDtoTypeEnum = {
     DOCUMENT_RECIPIENT_DECLINED: 'document.recipient_declined',
     DOCUMENT_COMPLETED: 'document.completed',
     DOCUMENT_EXPIRED: 'document.expired',
+    RECEIVED_SIGNATURE_REQUEST: 'received.signature_request',
+    RECEIVED_COMPLETED: 'received.completed',
+    RECEIVED_CANCELLED: 'received.cancelled',
     WORKSPACE_INVITE: 'workspace.invite',
 } as const;
 export type PreferenceChangeDtoTypeEnum = typeof PreferenceChangeDtoTypeEnum[keyof typeof PreferenceChangeDtoTypeEnum];

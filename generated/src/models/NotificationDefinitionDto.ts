@@ -54,6 +54,9 @@ export const NotificationDefinitionDtoTypeEnum = {
     DOCUMENT_RECIPIENT_DECLINED: 'document.recipient_declined',
     DOCUMENT_COMPLETED: 'document.completed',
     DOCUMENT_EXPIRED: 'document.expired',
+    RECEIVED_SIGNATURE_REQUEST: 'received.signature_request',
+    RECEIVED_COMPLETED: 'received.completed',
+    RECEIVED_CANCELLED: 'received.cancelled',
     WORKSPACE_INVITE: 'workspace.invite',
 } as const;
 export type NotificationDefinitionDtoTypeEnum = typeof NotificationDefinitionDtoTypeEnum[keyof typeof NotificationDefinitionDtoTypeEnum];
@@ -63,6 +66,7 @@ export type NotificationDefinitionDtoTypeEnum = typeof NotificationDefinitionDto
  */
 export const NotificationDefinitionDtoCategoryEnum = {
     DOCUMENTS: 'documents',
+    RECEIVED: 'received',
     WORKSPACE: 'workspace',
     ACCOUNT: 'account',
 } as const;

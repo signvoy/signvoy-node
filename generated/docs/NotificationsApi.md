@@ -17,6 +17,8 @@ All URIs are relative to *https://api.signvoy.com*
 
 List notifications for the current user
 
+For a signed-in user this covers every workspace they belong to, plus personal notifications. For an API key it covers the key\&#39;s workspace only.
+
 ### Example
 
 ```ts

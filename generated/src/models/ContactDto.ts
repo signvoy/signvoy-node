@@ -56,6 +56,10 @@ export interface ContactDto {
      */
     archivedAt?: Date | null;
     /**
+     * The contact's own profile photo. Present only when they have an account with one and have signed, acknowledged or declined a document from this workspace.
+     */
+    imageUrl?: string;
+    /**
      * Clerk user id of whoever first caused the contact to exist. Attribution only — the directory is readable by the whole workspace.
      */
     createdBy: string;
@@ -121,6 +125,7 @@ export function ContactDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'notes': json['notes'] === undefined ? undefined : json['notes'] === null ? null : json['notes'],
         'source': json['source'],
         'archivedAt': json['archivedAt'] === undefined ? undefined : json['archivedAt'] === null ? null : (parseDateTime(json['archivedAt'])),
+        'imageUrl': json['imageUrl'] == null ? undefined : json['imageUrl'],
         'createdBy': json['createdBy'],
         'createdByName': json['createdByName'] == null ? undefined : json['createdByName'],
         'createdByImageUrl': json['createdByImageUrl'] == null ? undefined : json['createdByImageUrl'],
@@ -149,6 +154,7 @@ export function ContactDtoToJSONTyped(value?: ContactDto | null, ignoreDiscrimin
         'notes': value['notes'],
         'source': value['source'],
         'archivedAt': value['archivedAt'] == null ? value['archivedAt'] : serializeDateTime(value['archivedAt']),
+        'imageUrl': value['imageUrl'],
         'createdBy': value['createdBy'],
         'createdByName': value['createdByName'],
         'createdByImageUrl': value['createdByImageUrl'],

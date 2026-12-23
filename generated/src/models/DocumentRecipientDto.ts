@@ -79,6 +79,10 @@ export interface DocumentRecipientDto {
      * Whether this recipient has an active signing link (can currently sign)
      */
     hasActiveSigningLink?: boolean;
+    /**
+     * Recipient's profile photo. Only set for someone who has already signed, reviewed or declined a document from this workspace.
+     */
+    imageUrl?: string;
 }
 
 
@@ -145,6 +149,7 @@ export function DocumentRecipientDtoFromJSONTyped(json: any, ignoreDiscriminator
         'signUrl': json['signUrl'] == null ? undefined : json['signUrl'],
         'lastRemindedAt': json['lastRemindedAt'] == null ? undefined : json['lastRemindedAt'],
         'hasActiveSigningLink': json['hasActiveSigningLink'] == null ? undefined : json['hasActiveSigningLink'],
+        'imageUrl': json['imageUrl'] == null ? undefined : json['imageUrl'],
     };
 }
 
@@ -174,6 +179,7 @@ export function DocumentRecipientDtoToJSONTyped(value?: DocumentRecipientDto | n
         'signUrl': value['signUrl'],
         'lastRemindedAt': value['lastRemindedAt'],
         'hasActiveSigningLink': value['hasActiveSigningLink'],
+        'imageUrl': value['imageUrl'],
     };
 }
 

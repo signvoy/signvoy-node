@@ -21,6 +21,7 @@ Name | Type
 `signUrl` | string
 `lastRemindedAt` | number
 `hasActiveSigningLink` | boolean
+`imageUrl` | string
 
 ## Example
 
@@ -44,6 +45,7 @@ const example = {
   "signUrl": null,
   "lastRemindedAt": null,
   "hasActiveSigningLink": null,
+  "imageUrl": null,
 } satisfies DocumentRecipientDto
 
 console.log(example)

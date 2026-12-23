@@ -87,6 +87,7 @@ export class NotificationsApi extends runtime.BaseAPI {
     }
 
     /**
+     * For a signed-in user this covers every workspace they belong to, plus personal notifications. For an API key it covers the key\'s workspace only.
      * List notifications for the current user
      */
     async notificationsListRaw(requestParameters: NotificationsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<NotificationDto>>> {
@@ -97,6 +98,7 @@ export class NotificationsApi extends runtime.BaseAPI {
     }
 
     /**
+     * For a signed-in user this covers every workspace they belong to, plus personal notifications. For an API key it covers the key\'s workspace only.
      * List notifications for the current user
      */
     async notificationsList(requestParameters: NotificationsListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<NotificationDto>> {

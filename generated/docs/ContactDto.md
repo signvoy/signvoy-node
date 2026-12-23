@@ -15,6 +15,7 @@ Name | Type
 `notes` | string
 `source` | string
 `archivedAt` | Date
+`imageUrl` | string
 `createdBy` | string
 `createdByName` | string
 `createdByImageUrl` | string
@@ -37,6 +38,7 @@ const example = {
   "notes": null,
   "source": null,
   "archivedAt": null,
+  "imageUrl": null,
   "createdBy": null,
   "createdByName": Priya Raman,
   "createdByImageUrl": null,

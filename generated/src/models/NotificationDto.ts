@@ -24,9 +24,9 @@ export interface NotificationDto {
      */
     id: string;
     /**
-     * 
+     * Null for a personal notification — a document sent to the user, or a workspace invitation — which appears in every workspace's inbox.
      */
-    workspaceId: string;
+    workspaceId: string | null;
     /**
      * 
      */
@@ -52,6 +52,10 @@ export interface NotificationDto {
      */
     data: { [key: string]: any; } | null;
     /**
+     * Profile photo of the person the event is about, when they have an account with one. Only returned by the list endpoint.
+     */
+    actorImageUrl?: string;
+    /**
      * 
      */
     readAt: Date | null;
@@ -70,6 +74,10 @@ export const NotificationDtoTypeEnum = {
     DOCUMENT_COMPLETED: 'document_completed',
     DOCUMENT_DECLINED: 'document_declined',
     DOCUMENT_EXPIRED: 'document_expired',
+    RECEIVED_REQUEST: 'received_request',
+    RECEIVED_COMPLETED: 'received_completed',
+    RECEIVED_CANCELLED: 'received_cancelled',
+    WORKSPACE_INVITE: 'workspace_invite',
 } as const;
 export type NotificationDtoTypeEnum = typeof NotificationDtoTypeEnum[keyof typeof NotificationDtoTypeEnum];
 
@@ -109,6 +117,7 @@ export function NotificationDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
         'body': json['body'],
         'documentId': json['documentId'],
         'data': json['data'],
+        'actorImageUrl': json['actorImageUrl'] == null ? undefined : json['actorImageUrl'],
         'readAt': (json['readAt'] == null ? null : parseDateTime(json['readAt'])),
         'createdAt': (json['createdAt'] == null ? json['createdAt'] : parseDateTime(json['createdAt'])),
     };
@@ -133,6 +142,7 @@ export function NotificationDtoToJSONTyped(value?: NotificationDto | null, ignor
         'body': value['body'],
         'documentId': value['documentId'],
         'data': value['data'],
+        'actorImageUrl': value['actorImageUrl'],
         'readAt': value['readAt'] == null ? value['readAt'] : serializeDateTime(value['readAt']),
         'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
     };

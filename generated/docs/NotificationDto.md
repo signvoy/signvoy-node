@@ -14,6 +14,7 @@ Name | Type
 `body` | string
 `documentId` | string
 `data` | { [key: string]: any; }
+`actorImageUrl` | string
 `readAt` | Date
 `createdAt` | Date
 
@@ -32,6 +33,7 @@ const example = {
   "body": null,
   "documentId": null,
   "data": null,
+  "actorImageUrl": null,
   "readAt": null,
   "createdAt": null,
 } satisfies NotificationDto
