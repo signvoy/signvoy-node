@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `name` | string
 `expiresInDays` | number
+`scopes` | Array&lt;string&gt;
 
 ## Example
 
@@ -18,6 +19,7 @@ import type { CreateApiKeyDto } from '@signvoy/node'
 const example = {
   "name": Production server,
   "expiresInDays": 90,
+  "scopes": ["documents:read","templates:read"],
 } satisfies CreateApiKeyDto
 
 console.log(example)

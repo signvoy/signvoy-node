@@ -33,6 +33,7 @@ export * from './CreateUserSignatureDto';
 export * from './CreateWebhookDto';
 export * from './CreateWorkspaceDto';
 export * from './CreatedApiKeyDto';
+export * from './CurrentApiKeyDto';
 export * from './DeclineDto';
 export * from './DocumentAttachmentDto';
 export * from './DocumentAttachmentsDto';

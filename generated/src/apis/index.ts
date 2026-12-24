@@ -13,6 +13,7 @@ export * from './NotificationPreferencesApi';
 export * from './NotificationsApi';
 export * from './SignaturesApi';
 export * from './SigningApi';
+export * from './SigningPreviewApi';
 export * from './SubmissionsApi';
 export * from './TemplateGalleryApi';
 export * from './TemplateVersionsApi';

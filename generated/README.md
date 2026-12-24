@@ -57,6 +57,7 @@ All URIs are relative to *https://api.signvoy.com*
 | Class | Method | HTTP request | Description
 | ----- | ------ | ------------ | -------------
 *APIKeysApi* | [**apiKeysCreate**](docs/APIKeysApi.md#apikeyscreate) | **POST** /v1/api-keys | Create an API key
+*APIKeysApi* | [**apiKeysCurrent**](docs/APIKeysApi.md#apikeyscurrent) | **GET** /v1/api-keys/current | Describe the calling API key
 *APIKeysApi* | [**apiKeysList**](docs/APIKeysApi.md#apikeyslist) | **GET** /v1/api-keys | List API keys
 *APIKeysApi* | [**apiKeysRevoke**](docs/APIKeysApi.md#apikeysrevoke) | **DELETE** /v1/api-keys/{id} | Revoke an API key
 *AgentApi* | [**agentChat**](docs/AgentApi.md#agentchat) | **POST** /v1/agent/chat | Stream a chat turn (Server-Sent Events)
@@ -135,6 +136,7 @@ All URIs are relative to *https://api.signvoy.com*
 *SigningApi* | [**signingGetDraft**](docs/SigningApi.md#signinggetdraft) | **GET** /v1/sign/{token}/draft | Get saved draft
 *SigningApi* | [**signingSaveDraft**](docs/SigningApi.md#signingsavedraft) | **POST** /v1/sign/{token}/draft | Save draft
 *SigningApi* | [**signingSubmit**](docs/SigningApi.md#signingsubmit) | **POST** /v1/sign/{token}/submit | Submit signature
+*SigningPreviewApi* | [**signingPreviewFlatten**](docs/SigningPreviewApi.md#signingpreviewflatten) | **POST** /v1/signing-preview/flatten | Flatten preview entries onto a draft PDF
 *SubmissionsApi* | [**submissionsList**](docs/SubmissionsApi.md#submissionslist) | **GET** /v1/submissions | List submissions for a document
 *TemplateGalleryApi* | [**templateGalleryFindOne**](docs/TemplateGalleryApi.md#templategalleryfindone) | **GET** /v1/template-gallery/{slug} | Get a single gallery template
 *TemplateGalleryApi* | [**templateGalleryInstantiate**](docs/TemplateGalleryApi.md#templategalleryinstantiate) | **POST** /v1/template-gallery/{slug}/instantiate | Instantiate a gallery template into the workspace
@@ -217,6 +219,7 @@ All URIs are relative to *https://api.signvoy.com*
 - [CreateWebhookDto](docs/CreateWebhookDto.md)
 - [CreateWorkspaceDto](docs/CreateWorkspaceDto.md)
 - [CreatedApiKeyDto](docs/CreatedApiKeyDto.md)
+- [CurrentApiKeyDto](docs/CurrentApiKeyDto.md)
 - [DeclineDto](docs/DeclineDto.md)
 - [DocumentAttachmentDto](docs/DocumentAttachmentDto.md)
 - [DocumentAttachmentsDto](docs/DocumentAttachmentsDto.md)

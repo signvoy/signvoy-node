@@ -13,6 +13,7 @@ Name | Type
 `lastUsedAt` | Date
 `expiresAt` | Date
 `revoked` | boolean
+`scopes` | Array&lt;string&gt;
 `createdAt` | Date
 
 ## Example
@@ -29,6 +30,7 @@ const example = {
   "lastUsedAt": null,
   "expiresAt": null,
   "revoked": null,
+  "scopes": null,
   "createdAt": null,
 } satisfies ApiKeyDto
 

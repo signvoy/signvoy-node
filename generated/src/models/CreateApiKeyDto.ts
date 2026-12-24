@@ -27,7 +27,25 @@ export interface CreateApiKeyDto {
      * Optional expiry, in days from now. Omit for a key that never expires.
      */
     expiresInDays?: number;
+    /**
+     * Restricts what the key can do. Omit for full workspace access.
+     */
+    scopes?: Array<CreateApiKeyDtoScopesEnum>;
 }
+
+
+/**
+ * @export
+ */
+export const CreateApiKeyDtoScopesEnum = {
+    DOCUMENTS_READ: 'documents:read',
+    DOCUMENTS_WRITE: 'documents:write',
+    TEMPLATES_READ: 'templates:read',
+    FILES_READ: 'files:read',
+    WEBHOOKS_WRITE: 'webhooks:write',
+} as const;
+export type CreateApiKeyDtoScopesEnum = typeof CreateApiKeyDtoScopesEnum[keyof typeof CreateApiKeyDtoScopesEnum];
+
 
 /**
  * Check if a given object implements the CreateApiKeyDto interface.
@@ -49,6 +67,7 @@ export function CreateApiKeyDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
         
         'name': json['name'],
         'expiresInDays': json['expiresInDays'] == null ? undefined : json['expiresInDays'],
+        'scopes': json['scopes'] == null ? undefined : json['scopes'],
     };
 }
 
@@ -65,6 +84,7 @@ export function CreateApiKeyDtoToJSONTyped(value?: CreateApiKeyDto | null, ignor
         
         'name': value['name'],
         'expiresInDays': value['expiresInDays'],
+        'scopes': value['scopes'],
     };
 }
 

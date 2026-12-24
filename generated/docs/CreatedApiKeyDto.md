@@ -13,6 +13,7 @@ Name | Type
 `lastUsedAt` | Date
 `expiresAt` | Date
 `revoked` | boolean
+`scopes` | Array&lt;string&gt;
 `createdAt` | Date
 `key` | string
 
@@ -30,6 +31,7 @@ const example = {
   "lastUsedAt": null,
   "expiresAt": null,
   "revoked": null,
+  "scopes": null,
   "createdAt": null,
   "key": sk_live_EXAMPLE_only_not_a_real_key,
 } satisfies CreatedApiKeyDto

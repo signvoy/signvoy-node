@@ -28,6 +28,11 @@ import {
     CreatedApiKeyDtoFromJSON,
     CreatedApiKeyDtoToJSON,
 } from '../models/CreatedApiKeyDto';
+import {
+    type CurrentApiKeyDto,
+    CurrentApiKeyDtoFromJSON,
+    CurrentApiKeyDtoToJSON,
+} from '../models/CurrentApiKeyDto';
 
 export interface ApiKeysCreateRequest {
     /**
@@ -106,6 +111,65 @@ export class APIKeysApi extends runtime.BaseAPI {
      */
     async apiKeysCreate(requestParameters: ApiKeysCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreatedApiKeyDto> {
         const response = await this.apiKeysCreateRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for apiKeysCurrent without sending the request
+     */
+    async apiKeysCurrentRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/api-keys/current`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Returns the workspace and scopes of the API key making the request. Any valid key may call it.
+     * Describe the calling API key
+     */
+    async apiKeysCurrentRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CurrentApiKeyDto>> {
+        const requestOptions = await this.apiKeysCurrentRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CurrentApiKeyDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Returns the workspace and scopes of the API key making the request. Any valid key may call it.
+     * Describe the calling API key
+     */
+    async apiKeysCurrent(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CurrentApiKeyDto> {
+        const response = await this.apiKeysCurrentRaw(initOverrides);
         return await response.value();
     }
 

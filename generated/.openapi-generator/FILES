@@ -39,6 +39,7 @@ docs/CreateUserSignatureDto.md
 docs/CreateWebhookDto.md
 docs/CreateWorkspaceDto.md
 docs/CreatedApiKeyDto.md
+docs/CurrentApiKeyDto.md
 docs/DeclineDto.md
 docs/DocumentAttachmentDto.md
 docs/DocumentAttachmentsDto.md
@@ -78,6 +79,7 @@ docs/SaveDraftDto.md
 docs/SelectPlanDto.md
 docs/SignaturesApi.md
 docs/SigningApi.md
+docs/SigningPreviewApi.md
 docs/SlackChannelDto.md
 docs/StartIntegrationConnectDto.md
 docs/StartIntegrationConnectResponseDto.md
@@ -126,6 +128,7 @@ src/apis/NotificationPreferencesApi.ts
 src/apis/NotificationsApi.ts
 src/apis/SignaturesApi.ts
 src/apis/SigningApi.ts
+src/apis/SigningPreviewApi.ts
 src/apis/SubmissionsApi.ts
 src/apis/TemplateGalleryApi.ts
 src/apis/TemplateVersionsApi.ts
@@ -168,6 +171,7 @@ src/models/CreateUserSignatureDto.ts
 src/models/CreateWebhookDto.ts
 src/models/CreateWorkspaceDto.ts
 src/models/CreatedApiKeyDto.ts
+src/models/CurrentApiKeyDto.ts
 src/models/DeclineDto.ts
 src/models/DocumentAttachmentDto.ts
 src/models/DocumentAttachmentsDto.ts

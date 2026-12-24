@@ -48,6 +48,10 @@ export interface CreatedApiKeyDto {
      */
     revoked: boolean;
     /**
+     * Granted scopes. Empty means full workspace access.
+     */
+    scopes: Array<CreatedApiKeyDtoScopesEnum>;
+    /**
      * Creation timestamp
      */
     createdAt: Date;
@@ -56,6 +60,20 @@ export interface CreatedApiKeyDto {
      */
     key: string;
 }
+
+
+/**
+ * @export
+ */
+export const CreatedApiKeyDtoScopesEnum = {
+    DOCUMENTS_READ: 'documents:read',
+    DOCUMENTS_WRITE: 'documents:write',
+    TEMPLATES_READ: 'templates:read',
+    FILES_READ: 'files:read',
+    WEBHOOKS_WRITE: 'webhooks:write',
+} as const;
+export type CreatedApiKeyDtoScopesEnum = typeof CreatedApiKeyDtoScopesEnum[keyof typeof CreatedApiKeyDtoScopesEnum];
+
 
 /**
  * Check if a given object implements the CreatedApiKeyDto interface.
@@ -66,6 +84,7 @@ export function instanceOfCreatedApiKeyDto(value: object): value is CreatedApiKe
     if (!('prefix' in value) || value['prefix'] === undefined) return false;
     if (!('last4' in value) || value['last4'] === undefined) return false;
     if (!('revoked' in value) || value['revoked'] === undefined) return false;
+    if (!('scopes' in value) || value['scopes'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     if (!('key' in value) || value['key'] === undefined) return false;
     return true;
@@ -88,6 +107,7 @@ export function CreatedApiKeyDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         'lastUsedAt': json['lastUsedAt'] === undefined ? undefined : json['lastUsedAt'] === null ? null : (parseDateTime(json['lastUsedAt'])),
         'expiresAt': json['expiresAt'] === undefined ? undefined : json['expiresAt'] === null ? null : (parseDateTime(json['expiresAt'])),
         'revoked': json['revoked'],
+        'scopes': json['scopes'],
         'createdAt': (json['createdAt'] == null ? json['createdAt'] : parseDateTime(json['createdAt'])),
         'key': json['key'],
     };
@@ -111,6 +131,7 @@ export function CreatedApiKeyDtoToJSONTyped(value?: CreatedApiKeyDto | null, ign
         'lastUsedAt': value['lastUsedAt'] == null ? value['lastUsedAt'] : serializeDateTime(value['lastUsedAt']),
         'expiresAt': value['expiresAt'] == null ? value['expiresAt'] : serializeDateTime(value['expiresAt']),
         'revoked': value['revoked'],
+        'scopes': value['scopes'],
         'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
         'key': value['key'],
     };

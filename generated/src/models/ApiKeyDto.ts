@@ -48,10 +48,28 @@ export interface ApiKeyDto {
      */
     revoked: boolean;
     /**
+     * Granted scopes. Empty means full workspace access.
+     */
+    scopes: Array<ApiKeyDtoScopesEnum>;
+    /**
      * Creation timestamp
      */
     createdAt: Date;
 }
+
+
+/**
+ * @export
+ */
+export const ApiKeyDtoScopesEnum = {
+    DOCUMENTS_READ: 'documents:read',
+    DOCUMENTS_WRITE: 'documents:write',
+    TEMPLATES_READ: 'templates:read',
+    FILES_READ: 'files:read',
+    WEBHOOKS_WRITE: 'webhooks:write',
+} as const;
+export type ApiKeyDtoScopesEnum = typeof ApiKeyDtoScopesEnum[keyof typeof ApiKeyDtoScopesEnum];
+
 
 /**
  * Check if a given object implements the ApiKeyDto interface.
@@ -62,6 +80,7 @@ export function instanceOfApiKeyDto(value: object): value is ApiKeyDto {
     if (!('prefix' in value) || value['prefix'] === undefined) return false;
     if (!('last4' in value) || value['last4'] === undefined) return false;
     if (!('revoked' in value) || value['revoked'] === undefined) return false;
+    if (!('scopes' in value) || value['scopes'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     return true;
 }
@@ -83,6 +102,7 @@ export function ApiKeyDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'lastUsedAt': json['lastUsedAt'] === undefined ? undefined : json['lastUsedAt'] === null ? null : (parseDateTime(json['lastUsedAt'])),
         'expiresAt': json['expiresAt'] === undefined ? undefined : json['expiresAt'] === null ? null : (parseDateTime(json['expiresAt'])),
         'revoked': json['revoked'],
+        'scopes': json['scopes'],
         'createdAt': (json['createdAt'] == null ? json['createdAt'] : parseDateTime(json['createdAt'])),
     };
 }
@@ -105,6 +125,7 @@ export function ApiKeyDtoToJSONTyped(value?: ApiKeyDto | null, ignoreDiscriminat
         'lastUsedAt': value['lastUsedAt'] == null ? value['lastUsedAt'] : serializeDateTime(value['lastUsedAt']),
         'expiresAt': value['expiresAt'] == null ? value['expiresAt'] : serializeDateTime(value['expiresAt']),
         'revoked': value['revoked'],
+        'scopes': value['scopes'],
         'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
     };
 }
