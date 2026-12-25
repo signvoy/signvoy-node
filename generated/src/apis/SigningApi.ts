@@ -100,6 +100,13 @@ export interface SignerAttachmentsRequestUploadRequest {
     requestAttachmentUploadDto: RequestAttachmentUploadDto;
 }
 
+export interface SigningAcceptConsentRequest {
+    /**
+     * Unique signing token sent to recipient
+     */
+    token: string;
+}
+
 export interface SigningDeclineRequest {
     /**
      * Unique signing token sent to recipient
@@ -425,6 +432,52 @@ export class SigningApi extends runtime.BaseAPI {
     async signerAttachmentsRequestUpload(requestParameters: SignerAttachmentsRequestUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentUploadSlotDto> {
         const response = await this.signerAttachmentsRequestUploadRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for signingAcceptConsent without sending the request
+     */
+    async signingAcceptConsentRequestOpts(requestParameters: SigningAcceptConsentRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling signingAcceptConsent().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/v1/sign/{token}/consent`;
+        urlPath = urlPath.replace('{token}', encodeURIComponent(String(requestParameters['token'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Records the recipient\'s consent to electronic records and signatures at the server\'s current time, with their IP address and user agent. Idempotent: a repeat call returns the time first recorded.
+     * Accept electronic records and signatures
+     */
+    async signingAcceptConsentRaw(requestParameters: SigningAcceptConsentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.signingAcceptConsentRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Records the recipient\'s consent to electronic records and signatures at the server\'s current time, with their IP address and user agent. Idempotent: a repeat call returns the time first recorded.
+     * Accept electronic records and signatures
+     */
+    async signingAcceptConsent(requestParameters: SigningAcceptConsentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.signingAcceptConsentRaw(requestParameters, initOverrides);
     }
 
     /**

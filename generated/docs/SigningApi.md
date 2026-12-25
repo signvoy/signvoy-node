@@ -9,6 +9,7 @@ All URIs are relative to *https://api.signvoy.com*
 | [**signerAttachmentsListOwn**](SigningApi.md#signerattachmentslistown) | **GET** /v1/sign/{token}/attachments | List your attachments |
 | [**signerAttachmentsRemoveUpload**](SigningApi.md#signerattachmentsremoveupload) | **DELETE** /v1/sign/{token}/attachments/{attachmentId} | Remove an attachment |
 | [**signerAttachmentsRequestUpload**](SigningApi.md#signerattachmentsrequestupload) | **POST** /v1/sign/{token}/attachments | Request an attachment upload slot |
+| [**signingAcceptConsent**](SigningApi.md#signingacceptconsent) | **POST** /v1/sign/{token}/consent | Accept electronic records and signatures |
 | [**signingDecline**](SigningApi.md#signingdecline) | **POST** /v1/sign/{token}/decline | Decline to sign |
 | [**signingDocumentUrl**](SigningApi.md#signingdocumenturl) | **GET** /v1/sign/{token}/document | Get a download link for the document |
 | [**signingGetContext**](SigningApi.md#signinggetcontext) | **GET** /v1/sign/{token} | Get signing context |
@@ -382,6 +383,75 @@ No authorization required
 | **409** | &#x60;ATTACHMENTS_CLOSED&#x60;: the document is not out for signing, or this recipient has already finished |  -  |
 | **422** | &#x60;ATTACHMENT_FIELD_INVALID&#x60;, &#x60;TOO_MANY_ATTACHMENTS&#x60;, &#x60;ATTACHMENT_TOO_LARGE&#x60;, &#x60;ATTACHMENT_TYPE_NOT_ALLOWED&#x60; or &#x60;ATTACHMENT_UPLOAD_INVALID&#x60; (empty file) |  -  |
 | **429** | Too many requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## signingAcceptConsent
+
+> signingAcceptConsent(token)
+
+Accept electronic records and signatures
+
+Records the recipient\&#39;s consent to electronic records and signatures at the server\&#39;s current time, with their IP address and user agent. Idempotent: a repeat call returns the time first recorded.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SigningApi,
+} from '@signvoy/node';
+import type { SigningAcceptConsentRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const api = new SigningApi();
+
+  const body = {
+    // string | Unique signing token sent to recipient
+    token: token_example,
+  } satisfies SigningAcceptConsentRequest;
+
+  try {
+    const data = await api.signingAcceptConsent(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **token** | `string` | Unique signing token sent to recipient | [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Consent recorded |  -  |
+| **401** | Invalid or expired signing token |  -  |
+| **403** | Recipient\&#39;s role does not permit signing |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

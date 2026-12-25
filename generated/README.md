@@ -130,6 +130,7 @@ All URIs are relative to *https://api.signvoy.com*
 *SigningApi* | [**signerAttachmentsListOwn**](docs/SigningApi.md#signerattachmentslistown) | **GET** /v1/sign/{token}/attachments | List your attachments
 *SigningApi* | [**signerAttachmentsRemoveUpload**](docs/SigningApi.md#signerattachmentsremoveupload) | **DELETE** /v1/sign/{token}/attachments/{attachmentId} | Remove an attachment
 *SigningApi* | [**signerAttachmentsRequestUpload**](docs/SigningApi.md#signerattachmentsrequestupload) | **POST** /v1/sign/{token}/attachments | Request an attachment upload slot
+*SigningApi* | [**signingAcceptConsent**](docs/SigningApi.md#signingacceptconsent) | **POST** /v1/sign/{token}/consent | Accept electronic records and signatures
 *SigningApi* | [**signingDecline**](docs/SigningApi.md#signingdecline) | **POST** /v1/sign/{token}/decline | Decline to sign
 *SigningApi* | [**signingDocumentUrl**](docs/SigningApi.md#signingdocumenturl) | **GET** /v1/sign/{token}/document | Get a download link for the document
 *SigningApi* | [**signingGetContext**](docs/SigningApi.md#signinggetcontext) | **GET** /v1/sign/{token} | Get signing context

@@ -32,9 +32,10 @@ export interface SubmitSigningDto {
      */
     signerEmail?: string;
     /**
-     * Unix timestamp (milliseconds) when consent was accepted
+     * Ignored. Consent is recorded by `POST /sign/{token}/consent` on the server's clock. Accepted only so older clients keep working.
+     * @deprecated
      */
-    consentAcceptedAt: number;
+    consentAcceptedAt?: number;
 }
 
 /**
@@ -43,7 +44,6 @@ export interface SubmitSigningDto {
 export function instanceOfSubmitSigningDto(value: object): value is SubmitSigningDto {
     if (!('values' in value) || value['values'] === undefined) return false;
     if (!('signerName' in value) || value['signerName'] === undefined) return false;
-    if (!('consentAcceptedAt' in value) || value['consentAcceptedAt'] === undefined) return false;
     return true;
 }
 
@@ -60,7 +60,7 @@ export function SubmitSigningDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         'values': json['values'],
         'signerName': json['signerName'],
         'signerEmail': json['signerEmail'] == null ? undefined : json['signerEmail'],
-        'consentAcceptedAt': json['consentAcceptedAt'],
+        'consentAcceptedAt': json['consentAcceptedAt'] == null ? undefined : json['consentAcceptedAt'],
     };
 }
 
