@@ -44,10 +44,30 @@ import {
     SaveDraftDtoToJSON,
 } from '../models/SaveDraftDto';
 import {
+    type SignerVerificationPassDto,
+    SignerVerificationPassDtoFromJSON,
+    SignerVerificationPassDtoToJSON,
+} from '../models/SignerVerificationPassDto';
+import {
+    type SignerVerificationSendResultDto,
+    SignerVerificationSendResultDtoFromJSON,
+    SignerVerificationSendResultDtoToJSON,
+} from '../models/SignerVerificationSendResultDto';
+import {
+    type SignerVerificationStatusDto,
+    SignerVerificationStatusDtoFromJSON,
+    SignerVerificationStatusDtoToJSON,
+} from '../models/SignerVerificationStatusDto';
+import {
     type SubmitSigningDto,
     SubmitSigningDtoFromJSON,
     SubmitSigningDtoToJSON,
 } from '../models/SubmitSigningDto';
+import {
+    type SubmitVerificationCodeDto,
+    SubmitVerificationCodeDtoFromJSON,
+    SubmitVerificationCodeDtoToJSON,
+} from '../models/SubmitVerificationCodeDto';
 
 export interface SignerAttachmentsConfirmUploadRequest {
     /**
@@ -98,6 +118,31 @@ export interface SignerAttachmentsRequestUploadRequest {
      * 
      */
     requestAttachmentUploadDto: RequestAttachmentUploadDto;
+}
+
+export interface SignerVerificationSendRequest {
+    /**
+     * Unique signing token sent to recipient
+     */
+    token: string;
+}
+
+export interface SignerVerificationStatusRequest {
+    /**
+     * Unique signing token sent to recipient
+     */
+    token: string;
+}
+
+export interface SignerVerificationVerifyRequest {
+    /**
+     * Unique signing token sent to recipient
+     */
+    token: string;
+    /**
+     * 
+     */
+    submitVerificationCodeDto: SubmitVerificationCodeDto;
 }
 
 export interface SigningAcceptConsentRequest {
@@ -431,6 +476,157 @@ export class SigningApi extends runtime.BaseAPI {
      */
     async signerAttachmentsRequestUpload(requestParameters: SignerAttachmentsRequestUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentUploadSlotDto> {
         const response = await this.signerAttachmentsRequestUploadRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for signerVerificationSend without sending the request
+     */
+    async signerVerificationSendRequestOpts(requestParameters: SignerVerificationSendRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling signerVerificationSend().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/v1/sign/{token}/verification/send`;
+        urlPath = urlPath.replace('{token}', encodeURIComponent(String(requestParameters['token'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Emails a fresh 6-digit code to the recipient, valid for 10 minutes and for one use. Any earlier code stops working. Limited to one a minute and five an hour per recipient.
+     * Send a one-time verification code
+     */
+    async signerVerificationSendRaw(requestParameters: SignerVerificationSendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SignerVerificationSendResultDto>> {
+        const requestOptions = await this.signerVerificationSendRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SignerVerificationSendResultDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Emails a fresh 6-digit code to the recipient, valid for 10 minutes and for one use. Any earlier code stops working. Limited to one a minute and five an hour per recipient.
+     * Send a one-time verification code
+     */
+    async signerVerificationSend(requestParameters: SignerVerificationSendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SignerVerificationSendResultDto> {
+        const response = await this.signerVerificationSendRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for signerVerificationStatus without sending the request
+     */
+    async signerVerificationStatusRequestOpts(requestParameters: SignerVerificationStatusRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling signerVerificationStatus().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/v1/sign/{token}/verification`;
+        urlPath = urlPath.replace('{token}', encodeURIComponent(String(requestParameters['token'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Whether this recipient must pass a check before the document opens, which kind, and whether this request already carries a live verification session (`X-Signer-Verification` header). Returns nothing about the document itself.
+     * Get the verification requirement
+     */
+    async signerVerificationStatusRaw(requestParameters: SignerVerificationStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SignerVerificationStatusDto>> {
+        const requestOptions = await this.signerVerificationStatusRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SignerVerificationStatusDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Whether this recipient must pass a check before the document opens, which kind, and whether this request already carries a live verification session (`X-Signer-Verification` header). Returns nothing about the document itself.
+     * Get the verification requirement
+     */
+    async signerVerificationStatus(requestParameters: SignerVerificationStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SignerVerificationStatusDto> {
+        const response = await this.signerVerificationStatusRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for signerVerificationVerify without sending the request
+     */
+    async signerVerificationVerifyRequestOpts(requestParameters: SignerVerificationVerifyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling signerVerificationVerify().'
+            );
+        }
+
+        if (requestParameters['submitVerificationCodeDto'] == null) {
+            throw new runtime.RequiredError(
+                'submitVerificationCodeDto',
+                'Required parameter "submitVerificationCodeDto" was null or undefined when calling signerVerificationVerify().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/v1/sign/{token}/verification/verify`;
+        urlPath = urlPath.replace('{token}', encodeURIComponent(String(requestParameters['token'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SubmitVerificationCodeDtoToJSON(requestParameters['submitVerificationCodeDto']),
+        };
+    }
+
+    /**
+     * Checks the access code or one-time code. On success returns a verification session to send as the `X-Signer-Verification` header on every other signing request; it lasts two hours. Five incorrect codes in a row lock the recipient out.
+     * Submit a verification code
+     */
+    async signerVerificationVerifyRaw(requestParameters: SignerVerificationVerifyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SignerVerificationPassDto>> {
+        const requestOptions = await this.signerVerificationVerifyRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SignerVerificationPassDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Checks the access code or one-time code. On success returns a verification session to send as the `X-Signer-Verification` header on every other signing request; it lasts two hours. Five incorrect codes in a row lock the recipient out.
+     * Submit a verification code
+     */
+    async signerVerificationVerify(requestParameters: SignerVerificationVerifyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SignerVerificationPassDto> {
+        const response = await this.signerVerificationVerifyRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -35,7 +35,23 @@ export interface UpdateWorkspaceDto {
      * Brand color as lowercase `#rrggbb`. `null` clears it. Requires a plan with custom branding.
      */
     brandColor?: string | null;
+    /**
+     * Whether senders may verify signers. `off`: not offered. `optional`: each sender or template chooses. `required`: every signer and viewer needs at least an emailed code. Documents already sent are not changed.
+     */
+    signerVerificationPolicy?: UpdateWorkspaceDtoSignerVerificationPolicyEnum;
 }
+
+
+/**
+ * @export
+ */
+export const UpdateWorkspaceDtoSignerVerificationPolicyEnum = {
+    OFF: 'off',
+    OPTIONAL: 'optional',
+    REQUIRED: 'required',
+} as const;
+export type UpdateWorkspaceDtoSignerVerificationPolicyEnum = typeof UpdateWorkspaceDtoSignerVerificationPolicyEnum[keyof typeof UpdateWorkspaceDtoSignerVerificationPolicyEnum];
+
 
 /**
  * Check if a given object implements the UpdateWorkspaceDto interface.
@@ -58,6 +74,7 @@ export function UpdateWorkspaceDtoFromJSONTyped(json: any, ignoreDiscriminator: 
         'slug': json['slug'] == null ? undefined : json['slug'],
         'brandName': json['brandName'] === undefined ? undefined : json['brandName'] === null ? null : json['brandName'],
         'brandColor': json['brandColor'] === undefined ? undefined : json['brandColor'] === null ? null : json['brandColor'],
+        'signerVerificationPolicy': json['signerVerificationPolicy'] == null ? undefined : json['signerVerificationPolicy'],
     };
 }
 
@@ -76,6 +93,7 @@ export function UpdateWorkspaceDtoToJSONTyped(value?: UpdateWorkspaceDto | null,
         'slug': value['slug'],
         'brandName': value['brandName'],
         'brandColor': value['brandColor'],
+        'signerVerificationPolicy': value['signerVerificationPolicy'],
     };
 }
 

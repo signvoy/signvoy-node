@@ -79,6 +79,8 @@ export const IntegrationJobDtoActionEnum = {
     DROPBOX_ARCHIVE: 'dropbox.archive',
     BOX_ARCHIVE: 'box.archive',
     SLACK_NOTIFY: 'slack.notify',
+    TEAMS_NOTIFY: 'teams.notify',
+    HUBSPOT_SYNC: 'hubspot.sync',
 } as const;
 export type IntegrationJobDtoActionEnum = typeof IntegrationJobDtoActionEnum[keyof typeof IntegrationJobDtoActionEnum];
 

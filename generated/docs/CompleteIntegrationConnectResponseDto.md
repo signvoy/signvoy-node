@@ -10,6 +10,7 @@ Name | Type
 `workspaceId` | string
 `returnTo` | string
 `connection` | [IntegrationConnectionDto](IntegrationConnectionDto.md)
+`personal` | boolean
 `createdBinding` | [IntegrationBindingDto](IntegrationBindingDto.md)
 
 ## Example
@@ -23,6 +24,7 @@ const example = {
   "workspaceId": null,
   "returnTo": null,
   "connection": null,
+  "personal": null,
   "createdBinding": null,
 } satisfies CompleteIntegrationConnectResponseDto
 

@@ -11,6 +11,7 @@ Name | Type
 `email` | string
 `type` | string
 `order` | number
+`verification` | [RecipientVerificationInputDto](RecipientVerificationInputDto.md)
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "email": john.doe@example.com,
   "type": null,
   "order": 2,
+  "verification": null,
 } satisfies CreateDocumentRecipientDto
 
 console.log(example)

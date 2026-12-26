@@ -10,6 +10,7 @@ Name | Type
 `slug` | string
 `brandName` | string
 `brandColor` | string
+`signerVerificationPolicy` | string
 
 ## Example
 
@@ -22,6 +23,7 @@ const example = {
   "slug": updated-corp,
   "brandName": Acme Inc.,
   "brandColor": #214e92,
+  "signerVerificationPolicy": null,
 } satisfies UpdateWorkspaceDto
 
 console.log(example)

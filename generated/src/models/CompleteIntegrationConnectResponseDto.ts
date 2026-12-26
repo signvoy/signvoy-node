@@ -39,17 +39,21 @@ export interface CompleteIntegrationConnectResponseDto {
      */
     provider: CompleteIntegrationConnectResponseDtoProviderEnum;
     /**
-     * 
+     * Null for a personal storage connection
      */
-    workspaceId: string;
+    workspaceId: string | null;
     /**
      * 
      */
     returnTo: string;
     /**
-     * 
+     * Null for a personal storage connection
      */
-    connection: IntegrationConnectionDto;
+    connection: IntegrationConnectionDto | null;
+    /**
+     * True when a person connected their own storage account for importing
+     */
+    personal?: boolean;
     /**
      * 
      */
@@ -66,6 +70,8 @@ export const CompleteIntegrationConnectResponseDtoProviderEnum = {
     DROPBOX: 'dropbox',
     BOX: 'box',
     SLACK: 'slack',
+    TEAMS: 'teams',
+    HUBSPOT: 'hubspot',
 } as const;
 export type CompleteIntegrationConnectResponseDtoProviderEnum = typeof CompleteIntegrationConnectResponseDtoProviderEnum[keyof typeof CompleteIntegrationConnectResponseDtoProviderEnum];
 
@@ -96,6 +102,7 @@ export function CompleteIntegrationConnectResponseDtoFromJSONTyped(json: any, ig
         'workspaceId': json['workspaceId'],
         'returnTo': json['returnTo'],
         'connection': IntegrationConnectionDtoFromJSON(json['connection']),
+        'personal': json['personal'] == null ? undefined : json['personal'],
         'createdBinding': IntegrationBindingDtoFromJSON(json['createdBinding']),
     };
 }
@@ -115,6 +122,7 @@ export function CompleteIntegrationConnectResponseDtoToJSONTyped(value?: Complet
         'workspaceId': value['workspaceId'],
         'returnTo': value['returnTo'],
         'connection': IntegrationConnectionDtoToJSON(value['connection']),
+        'personal': value['personal'],
         'createdBinding': IntegrationBindingDtoToJSON(value['createdBinding']),
     };
 }

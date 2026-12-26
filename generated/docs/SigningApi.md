@@ -9,6 +9,9 @@ All URIs are relative to *https://api.signvoy.com*
 | [**signerAttachmentsListOwn**](SigningApi.md#signerattachmentslistown) | **GET** /v1/sign/{token}/attachments | List your attachments |
 | [**signerAttachmentsRemoveUpload**](SigningApi.md#signerattachmentsremoveupload) | **DELETE** /v1/sign/{token}/attachments/{attachmentId} | Remove an attachment |
 | [**signerAttachmentsRequestUpload**](SigningApi.md#signerattachmentsrequestupload) | **POST** /v1/sign/{token}/attachments | Request an attachment upload slot |
+| [**signerVerificationSend**](SigningApi.md#signerverificationsend) | **POST** /v1/sign/{token}/verification/send | Send a one-time verification code |
+| [**signerVerificationStatus**](SigningApi.md#signerverificationstatus) | **GET** /v1/sign/{token}/verification | Get the verification requirement |
+| [**signerVerificationVerify**](SigningApi.md#signerverificationverify) | **POST** /v1/sign/{token}/verification/verify | Submit a verification code |
 | [**signingAcceptConsent**](SigningApi.md#signingacceptconsent) | **POST** /v1/sign/{token}/consent | Accept electronic records and signatures |
 | [**signingDecline**](SigningApi.md#signingdecline) | **POST** /v1/sign/{token}/decline | Decline to sign |
 | [**signingDocumentUrl**](SigningApi.md#signingdocumenturl) | **GET** /v1/sign/{token}/document | Get a download link for the document |
@@ -382,6 +385,219 @@ No authorization required
 | **403** | Recipient\&#39;s role does not permit attaching files |  -  |
 | **409** | &#x60;ATTACHMENTS_CLOSED&#x60;: the document is not out for signing, or this recipient has already finished |  -  |
 | **422** | &#x60;ATTACHMENT_FIELD_INVALID&#x60;, &#x60;TOO_MANY_ATTACHMENTS&#x60;, &#x60;ATTACHMENT_TOO_LARGE&#x60;, &#x60;ATTACHMENT_TYPE_NOT_ALLOWED&#x60; or &#x60;ATTACHMENT_UPLOAD_INVALID&#x60; (empty file) |  -  |
+| **429** | Too many requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## signerVerificationSend
+
+> SignerVerificationSendResultDto signerVerificationSend(token)
+
+Send a one-time verification code
+
+Emails a fresh 6-digit code to the recipient, valid for 10 minutes and for one use. Any earlier code stops working. Limited to one a minute and five an hour per recipient.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SigningApi,
+} from '@signvoy/node';
+import type { SignerVerificationSendRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const api = new SigningApi();
+
+  const body = {
+    // string | Unique signing token sent to recipient
+    token: token_example,
+  } satisfies SignerVerificationSendRequest;
+
+  try {
+    const data = await api.signerVerificationSend(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **token** | `string` | Unique signing token sent to recipient | [Defaults to `undefined`] |
+
+### Return type
+
+[**SignerVerificationSendResultDto**](SignerVerificationSendResultDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **400** | This recipient is not verified by a one-time code |  -  |
+| **401** | Invalid or expired signing token |  -  |
+| **423** | &#x60;SIGNER_VERIFICATION_LOCKED&#x60;: too many incorrect codes |  -  |
+| **429** | &#x60;SIGNER_VERIFICATION_SEND_LIMITED&#x60; (with &#x60;retryAt&#x60;), or too many requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## signerVerificationStatus
+
+> SignerVerificationStatusDto signerVerificationStatus(token)
+
+Get the verification requirement
+
+Whether this recipient must pass a check before the document opens, which kind, and whether this request already carries a live verification session (&#x60;X-Signer-Verification&#x60; header). Returns nothing about the document itself.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SigningApi,
+} from '@signvoy/node';
+import type { SignerVerificationStatusRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const api = new SigningApi();
+
+  const body = {
+    // string | Unique signing token sent to recipient
+    token: token_example,
+  } satisfies SignerVerificationStatusRequest;
+
+  try {
+    const data = await api.signerVerificationStatus(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **token** | `string` | Unique signing token sent to recipient | [Defaults to `undefined`] |
+
+### Return type
+
+[**SignerVerificationStatusDto**](SignerVerificationStatusDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **401** | Invalid or expired signing token |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## signerVerificationVerify
+
+> SignerVerificationPassDto signerVerificationVerify(token, submitVerificationCodeDto)
+
+Submit a verification code
+
+Checks the access code or one-time code. On success returns a verification session to send as the &#x60;X-Signer-Verification&#x60; header on every other signing request; it lasts two hours. Five incorrect codes in a row lock the recipient out.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  SigningApi,
+} from '@signvoy/node';
+import type { SignerVerificationVerifyRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const api = new SigningApi();
+
+  const body = {
+    // string | Unique signing token sent to recipient
+    token: token_example,
+    // SubmitVerificationCodeDto
+    submitVerificationCodeDto: ...,
+  } satisfies SignerVerificationVerifyRequest;
+
+  try {
+    const data = await api.signerVerificationVerify(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **token** | `string` | Unique signing token sent to recipient | [Defaults to `undefined`] |
+| **submitVerificationCodeDto** | [SubmitVerificationCodeDto](SubmitVerificationCodeDto.md) |  | |
+
+### Return type
+
+[**SignerVerificationPassDto**](SignerVerificationPassDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **400** | &#x60;SIGNER_VERIFICATION_FAILED&#x60; (with &#x60;attemptsRemaining&#x60;): the code is incorrect or has expired. Also returned for a malformed body. |  -  |
+| **401** | Invalid or expired signing token |  -  |
+| **423** | &#x60;SIGNER_VERIFICATION_LOCKED&#x60;: too many incorrect codes. &#x60;lockedUntil&#x60; is present when the lock clears by itself; otherwise the sender must reset it. |  -  |
 | **429** | Too many requests |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

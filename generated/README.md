@@ -60,6 +60,9 @@ All URIs are relative to *https://api.signvoy.com*
 *APIKeysApi* | [**apiKeysCurrent**](docs/APIKeysApi.md#apikeyscurrent) | **GET** /v1/api-keys/current | Describe the calling API key
 *APIKeysApi* | [**apiKeysList**](docs/APIKeysApi.md#apikeyslist) | **GET** /v1/api-keys | List API keys
 *APIKeysApi* | [**apiKeysRevoke**](docs/APIKeysApi.md#apikeysrevoke) | **DELETE** /v1/api-keys/{id} | Revoke an API key
+*AccountApi* | [**personalStorageConnect**](docs/AccountApi.md#personalstorageconnect) | **POST** /v1/users/me/storage-connections/{provider}/connect | Start connecting your own storage account
+*AccountApi* | [**personalStorageDisconnect**](docs/AccountApi.md#personalstoragedisconnect) | **DELETE** /v1/users/me/storage-connections/{provider} | Disconnect your storage account
+*AccountApi* | [**personalStorageList**](docs/AccountApi.md#personalstoragelist) | **GET** /v1/users/me/storage-connections | List your storage connections
 *AgentApi* | [**agentChat**](docs/AgentApi.md#agentchat) | **POST** /v1/agent/chat | Stream a chat turn (Server-Sent Events)
 *AgentApi* | [**agentCreateSession**](docs/AgentApi.md#agentcreatesession) | **POST** /v1/agent/sessions | Create a new agent conversation
 *AgentApi* | [**agentDeleteSession**](docs/AgentApi.md#agentdeletesession) | **DELETE** /v1/agent/sessions/{id} | Delete a conversation
@@ -96,6 +99,8 @@ All URIs are relative to *https://api.signvoy.com*
 *DocumentsApi* | [**documentsSignedPdf**](docs/DocumentsApi.md#documentssignedpdf) | **GET** /v1/documents/{id}/signed-pdf | Get signed PDF URL
 *DocumentsApi* | [**documentsUpdate**](docs/DocumentsApi.md#documentsupdate) | **PATCH** /v1/documents/{id} | Update document
 *DocumentsApi* | [**documentsVoidDoc**](docs/DocumentsApi.md#documentsvoiddoc) | **POST** /v1/documents/{id}/void | Void document
+*DocumentsApi* | [**recipientVerificationReset**](docs/DocumentsApi.md#recipientverificationreset) | **POST** /v1/documents/{id}/recipients/{recipientId}/verification/reset | Reset a recipient\&#39;s verification
+*DocumentsApi* | [**savedCopiesList**](docs/DocumentsApi.md#savedcopieslist) | **GET** /v1/documents/{id}/saved-copies | List saved copies of a document
 *EmbedApi* | [**embedCreateSession**](docs/EmbedApi.md#embedcreatesession) | **POST** /v1/embed/session | Create an embed session
 *HealthApi* | [**healthCheck**](docs/HealthApi.md#healthcheck) | **GET** /v1/health | Health check
 *IntegrationsApi* | [**integrationsComplete**](docs/IntegrationsApi.md#integrationscomplete) | **POST** /v1/integrations/oauth/complete | Finish connecting a provider
@@ -107,9 +112,17 @@ All URIs are relative to *https://api.signvoy.com*
 *IntegrationsApi* | [**integrationsList**](docs/IntegrationsApi.md#integrationslist) | **GET** /v1/integrations | List providers with their connection and bindings
 *IntegrationsApi* | [**integrationsListJobs**](docs/IntegrationsApi.md#integrationslistjobs) | **GET** /v1/integrations/jobs | List recent integration jobs
 *IntegrationsApi* | [**integrationsListSlackChannels**](docs/IntegrationsApi.md#integrationslistslackchannels) | **GET** /v1/integrations/connections/{id}/slack/channels | List Slack channels the connection can post to
+*IntegrationsApi* | [**integrationsListTeamsChannels**](docs/IntegrationsApi.md#integrationslistteamschannels) | **GET** /v1/integrations/connections/{id}/teams/channels | List a team\&#39;s channels the connection can post to
+*IntegrationsApi* | [**integrationsListTeamsTeams**](docs/IntegrationsApi.md#integrationslistteamsteams) | **GET** /v1/integrations/connections/{id}/teams/teams | List the teams the connected Microsoft account belongs to
 *IntegrationsApi* | [**integrationsRetryJob**](docs/IntegrationsApi.md#integrationsretryjob) | **POST** /v1/integrations/jobs/{id}/retry | Retry a job
 *IntegrationsApi* | [**integrationsTestBinding**](docs/IntegrationsApi.md#integrationstestbinding) | **POST** /v1/integrations/bindings/{id}/test | Test a binding
 *IntegrationsApi* | [**integrationsUpdateBinding**](docs/IntegrationsApi.md#integrationsupdatebinding) | **PATCH** /v1/integrations/bindings/{id} | Update a binding
+*IntegrationsApi* | [**storageImportCreateDrivePickerSession**](docs/IntegrationsApi.md#storageimportcreatedrivepickersession) | **POST** /v1/integrations/import/google_drive/picker | Open the Google Picker on your own Drive
+*IntegrationsApi* | [**storageImportGetPolicy**](docs/IntegrationsApi.md#storageimportgetpolicy) | **GET** /v1/integrations/import/policy | Read which storage providers members may import from
+*IntegrationsApi* | [**storageImportImportFile**](docs/IntegrationsApi.md#storageimportimportfile) | **POST** /v1/integrations/import/{provider}/file | Import a PDF from your connected storage account
+*IntegrationsApi* | [**storageImportListFiles**](docs/IntegrationsApi.md#storageimportlistfiles) | **GET** /v1/integrations/import/{provider}/files | Browse your connected storage account
+*IntegrationsApi* | [**storageImportListSources**](docs/IntegrationsApi.md#storageimportlistsources) | **GET** /v1/integrations/import/sources | List storage providers you can import a PDF from
+*IntegrationsApi* | [**storageImportSetPolicy**](docs/IntegrationsApi.md#storageimportsetpolicy) | **PATCH** /v1/integrations/import/policy | Set which storage providers members may import from
 *MCPApi* | [**mcpGrantsCreate**](docs/MCPApi.md#mcpgrantscreate) | **POST** /v1/mcp-grants | Authorise an OAuth client to call the MCP endpoint
 *MCPApi* | [**mcpGrantsList**](docs/MCPApi.md#mcpgrantslist) | **GET** /v1/mcp-grants | List active MCP grants for the current user
 *MCPApi* | [**mcpGrantsRevoke**](docs/MCPApi.md#mcpgrantsrevoke) | **DELETE** /v1/mcp-grants/{id} | Revoke an MCP grant
@@ -130,6 +143,9 @@ All URIs are relative to *https://api.signvoy.com*
 *SigningApi* | [**signerAttachmentsListOwn**](docs/SigningApi.md#signerattachmentslistown) | **GET** /v1/sign/{token}/attachments | List your attachments
 *SigningApi* | [**signerAttachmentsRemoveUpload**](docs/SigningApi.md#signerattachmentsremoveupload) | **DELETE** /v1/sign/{token}/attachments/{attachmentId} | Remove an attachment
 *SigningApi* | [**signerAttachmentsRequestUpload**](docs/SigningApi.md#signerattachmentsrequestupload) | **POST** /v1/sign/{token}/attachments | Request an attachment upload slot
+*SigningApi* | [**signerVerificationSend**](docs/SigningApi.md#signerverificationsend) | **POST** /v1/sign/{token}/verification/send | Send a one-time verification code
+*SigningApi* | [**signerVerificationStatus**](docs/SigningApi.md#signerverificationstatus) | **GET** /v1/sign/{token}/verification | Get the verification requirement
+*SigningApi* | [**signerVerificationVerify**](docs/SigningApi.md#signerverificationverify) | **POST** /v1/sign/{token}/verification/verify | Submit a verification code
 *SigningApi* | [**signingAcceptConsent**](docs/SigningApi.md#signingacceptconsent) | **POST** /v1/sign/{token}/consent | Accept electronic records and signatures
 *SigningApi* | [**signingDecline**](docs/SigningApi.md#signingdecline) | **POST** /v1/sign/{token}/decline | Decline to sign
 *SigningApi* | [**signingDocumentUrl**](docs/SigningApi.md#signingdocumenturl) | **GET** /v1/sign/{token}/document | Get a download link for the document
@@ -227,7 +243,9 @@ All URIs are relative to *https://api.signvoy.com*
 - [DocumentDto](docs/DocumentDto.md)
 - [DocumentDtoPreviewPinsInner](docs/DocumentDtoPreviewPinsInner.md)
 - [DocumentDtoSendBlockersInner](docs/DocumentDtoSendBlockersInner.md)
+- [DocumentExternalReferenceDto](docs/DocumentExternalReferenceDto.md)
 - [DocumentRecipientDto](docs/DocumentRecipientDto.md)
+- [DocumentSavedCopyDto](docs/DocumentSavedCopyDto.md)
 - [EffectivePreferenceDto](docs/EffectivePreferenceDto.md)
 - [EmbedSessionResponseDto](docs/EmbedSessionResponseDto.md)
 - [ErrorResponseDto](docs/ErrorResponseDto.md)
@@ -237,6 +255,7 @@ All URIs are relative to *https://api.signvoy.com*
 - [GalleryTemplateDto](docs/GalleryTemplateDto.md)
 - [GoogleDrivePickerSessionDto](docs/GoogleDrivePickerSessionDto.md)
 - [HealthCheck200Response](docs/HealthCheck200Response.md)
+- [ImportStorageFileDto](docs/ImportStorageFileDto.md)
 - [IntegrationBindingDto](docs/IntegrationBindingDto.md)
 - [IntegrationConnectionDto](docs/IntegrationConnectionDto.md)
 - [IntegrationJobDto](docs/IntegrationJobDto.md)
@@ -245,16 +264,33 @@ All URIs are relative to *https://api.signvoy.com*
 - [InviteMemberDto](docs/InviteMemberDto.md)
 - [NotificationDefinitionDto](docs/NotificationDefinitionDto.md)
 - [NotificationDto](docs/NotificationDto.md)
+- [PersonalStorageConnectionDto](docs/PersonalStorageConnectionDto.md)
+- [PersonalStorageConnectionStateDto](docs/PersonalStorageConnectionStateDto.md)
 - [PreferenceChangeDto](docs/PreferenceChangeDto.md)
 - [PreferencesResponseDto](docs/PreferencesResponseDto.md)
+- [RecipientVerificationDto](docs/RecipientVerificationDto.md)
+- [RecipientVerificationInputDto](docs/RecipientVerificationInputDto.md)
 - [ReminderSettingsDto](docs/ReminderSettingsDto.md)
 - [RequestAttachmentUploadDto](docs/RequestAttachmentUploadDto.md)
+- [ResetRecipientVerificationDto](docs/ResetRecipientVerificationDto.md)
 - [SaveDraftDto](docs/SaveDraftDto.md)
 - [SelectPlanDto](docs/SelectPlanDto.md)
+- [SignerVerificationPassDto](docs/SignerVerificationPassDto.md)
+- [SignerVerificationSendResultDto](docs/SignerVerificationSendResultDto.md)
+- [SignerVerificationStatusDto](docs/SignerVerificationStatusDto.md)
 - [SlackChannelDto](docs/SlackChannelDto.md)
 - [StartIntegrationConnectDto](docs/StartIntegrationConnectDto.md)
 - [StartIntegrationConnectResponseDto](docs/StartIntegrationConnectResponseDto.md)
+- [StartPersonalStorageConnectDto](docs/StartPersonalStorageConnectDto.md)
+- [StorageImportEntryDto](docs/StorageImportEntryDto.md)
+- [StorageImportListingDto](docs/StorageImportListingDto.md)
+- [StorageImportPolicyDto](docs/StorageImportPolicyDto.md)
+- [StorageImportSourceDto](docs/StorageImportSourceDto.md)
+- [StorageImportedFileDto](docs/StorageImportedFileDto.md)
 - [SubmitSigningDto](docs/SubmitSigningDto.md)
+- [SubmitVerificationCodeDto](docs/SubmitVerificationCodeDto.md)
+- [TeamsChannelDto](docs/TeamsChannelDto.md)
+- [TeamsTeamDto](docs/TeamsTeamDto.md)
 - [TemplateUrlResponseDto](docs/TemplateUrlResponseDto.md)
 - [TemplateVersionDto](docs/TemplateVersionDto.md)
 - [TemplateWithVersionsDto](docs/TemplateWithVersionsDto.md)
@@ -266,6 +302,7 @@ All URIs are relative to *https://api.signvoy.com*
 - [UpdateMemberDto](docs/UpdateMemberDto.md)
 - [UpdatePreferencesDto](docs/UpdatePreferencesDto.md)
 - [UpdateSeatsDto](docs/UpdateSeatsDto.md)
+- [UpdateStorageImportPolicyDto](docs/UpdateStorageImportPolicyDto.md)
 - [UpdateTemplateDto](docs/UpdateTemplateDto.md)
 - [UpdateUserDto](docs/UpdateUserDto.md)
 - [UpdateUserSignatureDto](docs/UpdateUserSignatureDto.md)

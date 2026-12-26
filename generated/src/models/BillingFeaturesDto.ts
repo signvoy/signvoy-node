@@ -35,6 +35,10 @@ export interface BillingFeaturesDto {
      * Members can see every document in the workspace
      */
     workspaceWideVisibility: boolean;
+    /**
+     * Signers can be required to pass an access code or emailed code
+     */
+    signerVerification: boolean;
 }
 
 /**
@@ -45,6 +49,7 @@ export function instanceOfBillingFeaturesDto(value: object): value is BillingFea
     if (!('customEmailSender' in value) || value['customEmailSender'] === undefined) return false;
     if (!('sharedTemplates' in value) || value['sharedTemplates'] === undefined) return false;
     if (!('workspaceWideVisibility' in value) || value['workspaceWideVisibility'] === undefined) return false;
+    if (!('signerVerification' in value) || value['signerVerification'] === undefined) return false;
     return true;
 }
 
@@ -62,6 +67,7 @@ export function BillingFeaturesDtoFromJSONTyped(json: any, ignoreDiscriminator: 
         'customEmailSender': json['customEmailSender'],
         'sharedTemplates': json['sharedTemplates'],
         'workspaceWideVisibility': json['workspaceWideVisibility'],
+        'signerVerification': json['signerVerification'],
     };
 }
 
@@ -80,6 +86,7 @@ export function BillingFeaturesDtoToJSONTyped(value?: BillingFeaturesDto | null,
         'customEmailSender': value['customEmailSender'],
         'sharedTemplates': value['sharedTemplates'],
         'workspaceWideVisibility': value['workspaceWideVisibility'],
+        'signerVerification': value['signerVerification'],
     };
 }
 

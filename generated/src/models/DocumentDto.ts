@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { DocumentExternalReferenceDto } from './DocumentExternalReferenceDto';
+import {
+    DocumentExternalReferenceDtoFromJSON,
+    DocumentExternalReferenceDtoFromJSONTyped,
+    DocumentExternalReferenceDtoToJSON,
+    DocumentExternalReferenceDtoToJSONTyped,
+} from './DocumentExternalReferenceDto';
 import type { DocumentDtoPreviewPinsInner } from './DocumentDtoPreviewPinsInner';
 import {
     DocumentDtoPreviewPinsInnerFromJSON,
@@ -130,6 +137,10 @@ export interface DocumentDto {
      */
     lastReminderAt?: number;
     /**
+     * The record in another system this document was sent from (for example a HubSpot deal). Absent for a document started in Signvoy. Read-only.
+     */
+    externalReference?: DocumentExternalReferenceDto;
+    /**
      * 
      */
     recipients: Array<DocumentRecipientDto>;
@@ -222,6 +233,7 @@ export function DocumentDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'reminderMaxCount': json['reminderMaxCount'],
         'reminderCount': json['reminderCount'],
         'lastReminderAt': json['lastReminderAt'] == null ? undefined : json['lastReminderAt'],
+        'externalReference': json['externalReference'] == null ? undefined : DocumentExternalReferenceDtoFromJSON(json['externalReference']),
         'recipients': ((json['recipients'] as Array<any>).map(DocumentRecipientDtoFromJSON)),
         'previewPins': json['previewPins'] == null ? undefined : ((json['previewPins'] as Array<any>).map(DocumentDtoPreviewPinsInnerFromJSON)),
         'sendBlockers': ((json['sendBlockers'] as Array<any>).map(DocumentDtoSendBlockersInnerFromJSON)),
@@ -261,6 +273,7 @@ export function DocumentDtoToJSONTyped(value?: DocumentDto | null, ignoreDiscrim
         'reminderMaxCount': value['reminderMaxCount'],
         'reminderCount': value['reminderCount'],
         'lastReminderAt': value['lastReminderAt'],
+        'externalReference': DocumentExternalReferenceDtoToJSON(value['externalReference']),
         'recipients': ((value['recipients'] as Array<any>).map(DocumentRecipientDtoToJSON)),
         'previewPins': value['previewPins'] == null ? undefined : ((value['previewPins'] as Array<any>).map(DocumentDtoPreviewPinsInnerToJSON)),
         'sendBlockers': ((value['sendBlockers'] as Array<any>).map(DocumentDtoSendBlockersInnerToJSON)),

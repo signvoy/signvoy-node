@@ -14,7 +14,7 @@ All URIs are relative to *https://api.signvoy.com*
 
 Create an embed session
 
-Mints a scoped, short-lived signing URL for a specific document recipient. Pass the returned &#x60;url&#x60; to an &#x60;&lt;iframe src&#x3D;{url}&gt;&#x60; or to the &#x60;@signvoy/react&#x60; &#x60;&lt;SignvoyEmbed url&#x3D;{url} /&gt;&#x60; component. The document must be in &#x60;sent&#x60; state and the recipient must be &#x60;pending&#x60;.
+Mints a scoped, short-lived signing URL for a specific document recipient. Pass the returned &#x60;url&#x60; to an &#x60;&lt;iframe src&#x3D;{url}&gt;&#x60; or to the &#x60;@signvoy/react&#x60; &#x60;&lt;SignvoyEmbed url&#x3D;{url} /&gt;&#x60; component. The document must be in &#x60;sent&#x60; state and the recipient must be &#x60;pending&#x60;. &#x60;origin&#x60; is required: the signing page refuses to be framed by any other origin, and posts its &#x60;signvoy:*&#x60; events to that origin only.
 
 ### Example
 
@@ -77,9 +77,10 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | Embed session created — includes the signing URL |  -  |
-| **400** | Document not in \&#39;sent\&#39; state or recipient already signed |  -  |
+| **400** | Missing or invalid &#x60;origin&#x60;, document not in \&#39;sent\&#39; state, or recipient already signed |  -  |
 | **403** | Document does not belong to this workspace |  -  |
 | **404** | Document or recipient not found |  -  |
+| **503** | Embedded signing is not configured on this server |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

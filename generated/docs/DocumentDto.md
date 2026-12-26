@@ -28,6 +28,7 @@ Name | Type
 `reminderMaxCount` | number
 `reminderCount` | number
 `lastReminderAt` | number
+`externalReference` | [DocumentExternalReferenceDto](DocumentExternalReferenceDto.md)
 `recipients` | [Array&lt;DocumentRecipientDto&gt;](DocumentRecipientDto.md)
 `previewPins` | [Array&lt;DocumentDtoPreviewPinsInner&gt;](DocumentDtoPreviewPinsInner.md)
 `sendBlockers` | [Array&lt;DocumentDtoSendBlockersInner&gt;](DocumentDtoSendBlockersInner.md)
@@ -61,6 +62,7 @@ const example = {
   "reminderMaxCount": null,
   "reminderCount": null,
   "lastReminderAt": null,
+  "externalReference": null,
   "recipients": null,
   "previewPins": null,
   "sendBlockers": null,

@@ -10,6 +10,7 @@ Name | Type
 `customEmailSender` | boolean
 `sharedTemplates` | boolean
 `workspaceWideVisibility` | boolean
+`signerVerification` | boolean
 
 ## Example
 
@@ -22,6 +23,7 @@ const example = {
   "customEmailSender": null,
   "sharedTemplates": null,
   "workspaceWideVisibility": null,
+  "signerVerification": null,
 } satisfies BillingFeaturesDto
 
 console.log(example)

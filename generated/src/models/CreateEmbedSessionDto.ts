@@ -28,7 +28,11 @@ export interface CreateEmbedSessionDto {
      */
     documentRecipientId: string;
     /**
-     * How long (seconds) the returned signing URL should remain valid. Defaults to 1 hour. Maximum is 24 hours.
+     * Origin of the page that will embed the signing frame: scheme, host and optional port, with no path. The returned URL can be framed by this origin only, and the frame posts its events to this origin only. Must be https; http is accepted for localhost during development. Wildcards are not accepted.
+     */
+    origin: string;
+    /**
+     * How long (seconds) the returned URL can open the embedded signing frame. Defaults to 1 hour. Maximum is 24 hours. Never longer than the recipient's signing link itself.
      */
     expiresInSeconds?: number;
 }
@@ -39,6 +43,7 @@ export interface CreateEmbedSessionDto {
 export function instanceOfCreateEmbedSessionDto(value: object): value is CreateEmbedSessionDto {
     if (!('documentId' in value) || value['documentId'] === undefined) return false;
     if (!('documentRecipientId' in value) || value['documentRecipientId'] === undefined) return false;
+    if (!('origin' in value) || value['origin'] === undefined) return false;
     return true;
 }
 
@@ -54,6 +59,7 @@ export function CreateEmbedSessionDtoFromJSONTyped(json: any, ignoreDiscriminato
         
         'documentId': json['documentId'],
         'documentRecipientId': json['documentRecipientId'],
+        'origin': json['origin'],
         'expiresInSeconds': json['expiresInSeconds'] == null ? undefined : json['expiresInSeconds'],
     };
 }
@@ -71,6 +77,7 @@ export function CreateEmbedSessionDtoToJSONTyped(value?: CreateEmbedSessionDto |
         
         'documentId': value['documentId'],
         'documentRecipientId': value['documentRecipientId'],
+        'origin': value['origin'],
         'expiresInSeconds': value['expiresInSeconds'],
     };
 }

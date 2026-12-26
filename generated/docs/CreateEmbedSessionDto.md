@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `documentId` | string
 `documentRecipientId` | string
+`origin` | string
 `expiresInSeconds` | number
 
 ## Example
@@ -19,6 +20,7 @@ import type { CreateEmbedSessionDto } from '@signvoy/node'
 const example = {
   "documentId": null,
   "documentRecipientId": null,
+  "origin": https://app.example.com,
   "expiresInSeconds": null,
 } satisfies CreateEmbedSessionDto
 

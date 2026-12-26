@@ -18,6 +18,8 @@ All URIs are relative to *https://api.signvoy.com*
 | [**documentsSignedPdf**](DocumentsApi.md#documentssignedpdf) | **GET** /v1/documents/{id}/signed-pdf | Get signed PDF URL |
 | [**documentsUpdate**](DocumentsApi.md#documentsupdate) | **PATCH** /v1/documents/{id} | Update document |
 | [**documentsVoidDoc**](DocumentsApi.md#documentsvoiddoc) | **POST** /v1/documents/{id}/void | Void document |
+| [**recipientVerificationReset**](DocumentsApi.md#recipientverificationreset) | **POST** /v1/documents/{id}/recipients/{recipientId}/verification/reset | Reset a recipient\&#39;s verification |
+| [**savedCopiesList**](DocumentsApi.md#savedcopieslist) | **GET** /v1/documents/{id}/saved-copies | List saved copies of a document |
 
 
 
@@ -1116,6 +1118,167 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** |  |  -  |
 | **400** | Document cannot be voided in current state |  -  |
+| **403** | Forbidden - Not the document owner |  -  |
+| **404** | Document not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## recipientVerificationReset
+
+> RecipientVerificationDto recipientVerificationReset(recipientId, id, resetRecipientVerificationDto)
+
+Reset a recipient\&#39;s verification
+
+Clears a recipient\&#39;s lockout and failed-attempt count so they can try again, and optionally replaces their access code. Anyone part-way through the document on that recipient\&#39;s link is asked to verify again. The code is never returned.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DocumentsApi,
+} from '@signvoy/node';
+import type { RecipientVerificationResetRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // Configure HTTP bearer authorization: api-key
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new DocumentsApi(config);
+
+  const body = {
+    // string | Recipient UUID
+    recipientId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | Document UUID
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // ResetRecipientVerificationDto
+    resetRecipientVerificationDto: ...,
+  } satisfies RecipientVerificationResetRequest;
+
+  try {
+    const data = await api.recipientVerificationReset(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **recipientId** | `string` | Recipient UUID | [Defaults to `undefined`] |
+| **id** | `string` | Document UUID | [Defaults to `undefined`] |
+| **resetRecipientVerificationDto** | [ResetRecipientVerificationDto](ResetRecipientVerificationDto.md) |  | |
+
+### Return type
+
+[**RecipientVerificationDto**](RecipientVerificationDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **400** | The recipient has no verification requirement, or &#x60;accessCode&#x60; was given for a recipient not verified by access code |  -  |
+| **403** | Forbidden - Not the document owner |  -  |
+| **404** | Document or recipient not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## savedCopiesList
+
+> Array&lt;DocumentSavedCopyDto&gt; savedCopiesList(id)
+
+List saved copies of a document
+
+Links to the signed PDF in connected cloud storage: the newest successful save per provider. Empty when nothing was saved.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DocumentsApi,
+} from '@signvoy/node';
+import type { SavedCopiesListRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // Configure HTTP bearer authorization: api-key
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new DocumentsApi(config);
+
+  const body = {
+    // string | Document UUID
+    id: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies SavedCopiesListRequest;
+
+  try {
+    const data = await api.savedCopiesList(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | Document UUID | [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;DocumentSavedCopyDto&gt;**](DocumentSavedCopyDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
 | **403** | Forbidden - Not the document owner |  -  |
 | **404** | Document not found |  -  |
 

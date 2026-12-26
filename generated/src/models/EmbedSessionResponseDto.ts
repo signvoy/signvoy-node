@@ -20,11 +20,11 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
  */
 export interface EmbedSessionResponseDto {
     /**
-     * Scoped signing URL for the specified recipient. Embed this in an <iframe> or pass it to the @signvoy/react <SignvoyEmbed /> component. The URL is single-use and expires after the requested window.
+     * Scoped signing URL for the specified recipient. Embed this in an <iframe> or pass it to the @signvoy/react <SignvoyEmbed /> component. Only the `origin` given in the request can frame it, until `expiresAt`. Treat the whole URL as opaque.
      */
     url: string;
     /**
-     * ISO 8601 timestamp when this session URL expires
+     * ISO 8601 timestamp when this embed session expires
      */
     expiresAt: Date;
     /**
@@ -35,6 +35,10 @@ export interface EmbedSessionResponseDto {
      * Recipient ID this session was issued for
      */
     documentRecipientId: string;
+    /**
+     * The origin allowed to frame `url`, in canonical form (lower-case host, no trailing slash)
+     */
+    origin: string;
 }
 
 /**
@@ -45,6 +49,7 @@ export function instanceOfEmbedSessionResponseDto(value: object): value is Embed
     if (!('expiresAt' in value) || value['expiresAt'] === undefined) return false;
     if (!('documentId' in value) || value['documentId'] === undefined) return false;
     if (!('documentRecipientId' in value) || value['documentRecipientId'] === undefined) return false;
+    if (!('origin' in value) || value['origin'] === undefined) return false;
     return true;
 }
 
@@ -62,6 +67,7 @@ export function EmbedSessionResponseDtoFromJSONTyped(json: any, ignoreDiscrimina
         'expiresAt': (json['expiresAt'] == null ? json['expiresAt'] : parseDateTime(json['expiresAt'])),
         'documentId': json['documentId'],
         'documentRecipientId': json['documentRecipientId'],
+        'origin': json['origin'],
     };
 }
 
@@ -80,6 +86,7 @@ export function EmbedSessionResponseDtoToJSONTyped(value?: EmbedSessionResponseD
         'expiresAt': value['expiresAt'] == null ? value['expiresAt'] : serializeDateTime(value['expiresAt']),
         'documentId': value['documentId'],
         'documentRecipientId': value['documentRecipientId'],
+        'origin': value['origin'],
     };
 }
 

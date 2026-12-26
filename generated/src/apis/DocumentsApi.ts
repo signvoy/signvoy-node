@@ -39,6 +39,21 @@ import {
     DocumentDtoToJSON,
 } from '../models/DocumentDto';
 import {
+    type DocumentSavedCopyDto,
+    DocumentSavedCopyDtoFromJSON,
+    DocumentSavedCopyDtoToJSON,
+} from '../models/DocumentSavedCopyDto';
+import {
+    type RecipientVerificationDto,
+    RecipientVerificationDtoFromJSON,
+    RecipientVerificationDtoToJSON,
+} from '../models/RecipientVerificationDto';
+import {
+    type ResetRecipientVerificationDto,
+    ResetRecipientVerificationDtoFromJSON,
+    ResetRecipientVerificationDtoToJSON,
+} from '../models/ResetRecipientVerificationDto';
+import {
     type UpdateDocumentDto,
     UpdateDocumentDtoFromJSON,
     UpdateDocumentDtoToJSON,
@@ -165,6 +180,28 @@ export interface DocumentsUpdateRequest {
 }
 
 export interface DocumentsVoidDocRequest {
+    /**
+     * Document UUID
+     */
+    id: string;
+}
+
+export interface RecipientVerificationResetRequest {
+    /**
+     * Recipient UUID
+     */
+    recipientId: string;
+    /**
+     * Document UUID
+     */
+    id: string;
+    /**
+     * 
+     */
+    resetRecipientVerificationDto: ResetRecipientVerificationDto;
+}
+
+export interface SavedCopiesListRequest {
     /**
      * Document UUID
      */
@@ -1146,6 +1183,158 @@ export class DocumentsApi extends runtime.BaseAPI {
      */
     async documentsVoidDoc(requestParameters: DocumentsVoidDocRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DocumentDto> {
         const response = await this.documentsVoidDocRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for recipientVerificationReset without sending the request
+     */
+    async recipientVerificationResetRequestOpts(requestParameters: RecipientVerificationResetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['recipientId'] == null) {
+            throw new runtime.RequiredError(
+                'recipientId',
+                'Required parameter "recipientId" was null or undefined when calling recipientVerificationReset().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling recipientVerificationReset().'
+            );
+        }
+
+        if (requestParameters['resetRecipientVerificationDto'] == null) {
+            throw new runtime.RequiredError(
+                'resetRecipientVerificationDto',
+                'Required parameter "resetRecipientVerificationDto" was null or undefined when calling recipientVerificationReset().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/documents/{id}/recipients/{recipientId}/verification/reset`;
+        urlPath = urlPath.replace('{recipientId}', encodeURIComponent(String(requestParameters['recipientId'])));
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ResetRecipientVerificationDtoToJSON(requestParameters['resetRecipientVerificationDto']),
+        };
+    }
+
+    /**
+     * Clears a recipient\'s lockout and failed-attempt count so they can try again, and optionally replaces their access code. Anyone part-way through the document on that recipient\'s link is asked to verify again. The code is never returned.
+     * Reset a recipient\'s verification
+     */
+    async recipientVerificationResetRaw(requestParameters: RecipientVerificationResetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RecipientVerificationDto>> {
+        const requestOptions = await this.recipientVerificationResetRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => RecipientVerificationDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Clears a recipient\'s lockout and failed-attempt count so they can try again, and optionally replaces their access code. Anyone part-way through the document on that recipient\'s link is asked to verify again. The code is never returned.
+     * Reset a recipient\'s verification
+     */
+    async recipientVerificationReset(requestParameters: RecipientVerificationResetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RecipientVerificationDto> {
+        const response = await this.recipientVerificationResetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for savedCopiesList without sending the request
+     */
+    async savedCopiesListRequestOpts(requestParameters: SavedCopiesListRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling savedCopiesList().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/documents/{id}/saved-copies`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Links to the signed PDF in connected cloud storage: the newest successful save per provider. Empty when nothing was saved.
+     * List saved copies of a document
+     */
+    async savedCopiesListRaw(requestParameters: SavedCopiesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DocumentSavedCopyDto>>> {
+        const requestOptions = await this.savedCopiesListRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(DocumentSavedCopyDtoFromJSON));
+    }
+
+    /**
+     * Links to the signed PDF in connected cloud storage: the newest successful save per provider. Empty when nothing was saved.
+     * List saved copies of a document
+     */
+    async savedCopiesList(requestParameters: SavedCopiesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DocumentSavedCopyDto>> {
+        const response = await this.savedCopiesListRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -70,6 +70,8 @@ export const IntegrationProviderInfoDtoProviderEnum = {
     DROPBOX: 'dropbox',
     BOX: 'box',
     SLACK: 'slack',
+    TEAMS: 'teams',
+    HUBSPOT: 'hubspot',
 } as const;
 export type IntegrationProviderInfoDtoProviderEnum = typeof IntegrationProviderInfoDtoProviderEnum[keyof typeof IntegrationProviderInfoDtoProviderEnum];
 

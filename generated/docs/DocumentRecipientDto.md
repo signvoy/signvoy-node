@@ -22,6 +22,7 @@ Name | Type
 `lastRemindedAt` | number
 `hasActiveSigningLink` | boolean
 `imageUrl` | string
+`verification` | [RecipientVerificationDto](RecipientVerificationDto.md)
 
 ## Example
 
@@ -46,6 +47,7 @@ const example = {
   "lastRemindedAt": null,
   "hasActiveSigningLink": null,
   "imageUrl": null,
+  "verification": null,
 } satisfies DocumentRecipientDto
 
 console.log(example)

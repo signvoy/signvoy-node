@@ -51,6 +51,8 @@ export const CreateIntegrationBindingDtoActionEnum = {
     DROPBOX_ARCHIVE: 'dropbox.archive',
     BOX_ARCHIVE: 'box.archive',
     SLACK_NOTIFY: 'slack.notify',
+    TEAMS_NOTIFY: 'teams.notify',
+    HUBSPOT_SYNC: 'hubspot.sync',
 } as const;
 export type CreateIntegrationBindingDtoActionEnum = typeof CreateIntegrationBindingDtoActionEnum[keyof typeof CreateIntegrationBindingDtoActionEnum];
 

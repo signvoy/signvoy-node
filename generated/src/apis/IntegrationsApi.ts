@@ -34,6 +34,11 @@ import {
     GoogleDrivePickerSessionDtoToJSON,
 } from '../models/GoogleDrivePickerSessionDto';
 import {
+    type ImportStorageFileDto,
+    ImportStorageFileDtoFromJSON,
+    ImportStorageFileDtoToJSON,
+} from '../models/ImportStorageFileDto';
+import {
     type IntegrationBindingDto,
     IntegrationBindingDtoFromJSON,
     IntegrationBindingDtoToJSON,
@@ -69,10 +74,45 @@ import {
     StartIntegrationConnectResponseDtoToJSON,
 } from '../models/StartIntegrationConnectResponseDto';
 import {
+    type StorageImportListingDto,
+    StorageImportListingDtoFromJSON,
+    StorageImportListingDtoToJSON,
+} from '../models/StorageImportListingDto';
+import {
+    type StorageImportPolicyDto,
+    StorageImportPolicyDtoFromJSON,
+    StorageImportPolicyDtoToJSON,
+} from '../models/StorageImportPolicyDto';
+import {
+    type StorageImportSourceDto,
+    StorageImportSourceDtoFromJSON,
+    StorageImportSourceDtoToJSON,
+} from '../models/StorageImportSourceDto';
+import {
+    type StorageImportedFileDto,
+    StorageImportedFileDtoFromJSON,
+    StorageImportedFileDtoToJSON,
+} from '../models/StorageImportedFileDto';
+import {
+    type TeamsChannelDto,
+    TeamsChannelDtoFromJSON,
+    TeamsChannelDtoToJSON,
+} from '../models/TeamsChannelDto';
+import {
+    type TeamsTeamDto,
+    TeamsTeamDtoFromJSON,
+    TeamsTeamDtoToJSON,
+} from '../models/TeamsTeamDto';
+import {
     type UpdateIntegrationBindingDto,
     UpdateIntegrationBindingDtoFromJSON,
     UpdateIntegrationBindingDtoToJSON,
 } from '../models/UpdateIntegrationBindingDto';
+import {
+    type UpdateStorageImportPolicyDto,
+    UpdateStorageImportPolicyDtoFromJSON,
+    UpdateStorageImportPolicyDtoToJSON,
+} from '../models/UpdateStorageImportPolicyDto';
 
 export interface IntegrationsCompleteRequest {
     /**
@@ -142,6 +182,24 @@ export interface IntegrationsListSlackChannelsRequest {
     id: string;
 }
 
+export interface IntegrationsListTeamsChannelsRequest {
+    /**
+     * Microsoft Teams connection ID
+     */
+    id: string;
+    /**
+     * Team ID
+     */
+    teamId: string;
+}
+
+export interface IntegrationsListTeamsTeamsRequest {
+    /**
+     * Microsoft Teams connection ID
+     */
+    id: string;
+}
+
 export interface IntegrationsRetryJobRequest {
     /**
      * Job ID
@@ -165,6 +223,43 @@ export interface IntegrationsUpdateBindingRequest {
      * 
      */
     updateIntegrationBindingDto: UpdateIntegrationBindingDto;
+}
+
+export interface StorageImportImportFileRequest {
+    /**
+     * 
+     */
+    provider: StorageImportImportFileProviderEnum;
+    /**
+     * 
+     */
+    importStorageFileDto: ImportStorageFileDto;
+}
+
+export interface StorageImportListFilesRequest {
+    /**
+     * 
+     */
+    provider: StorageImportListFilesProviderEnum;
+    /**
+     * Folder to list, an `id` from a previous listing. Omit for the top of the account.
+     */
+    folderId?: string;
+    /**
+     * `nextCursor` of the previous page, sent with the same `folderId` and `q`.
+     */
+    cursor?: string;
+    /**
+     * Search PDF file names across the account instead of listing a folder.
+     */
+    q?: string;
+}
+
+export interface StorageImportSetPolicyRequest {
+    /**
+     * 
+     */
+    updateStorageImportPolicyDto: UpdateStorageImportPolicyDto;
 }
 
 /**
@@ -222,7 +317,7 @@ export class IntegrationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Called by the web `/oauth/callback` page with the provider\'s `code` and `state`. The workspace comes from the signed state, not the `X-Workspace-Id` header. Signed-in users only; API keys get 403.
+     * Called by the web `/oauth/callback` page with the provider\'s `code` and `state`. The workspace comes from the signed state, not the `X-Workspace-Id` header. The state also says whether this is a workspace connection or a person\'s own storage connection; for the latter `workspaceId` and `connection` are null and `personal` is true. Signed-in users only; API keys get 403.
      * Finish connecting a provider
      */
     async integrationsCompleteRaw(requestParameters: IntegrationsCompleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CompleteIntegrationConnectResponseDto>> {
@@ -233,7 +328,7 @@ export class IntegrationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Called by the web `/oauth/callback` page with the provider\'s `code` and `state`. The workspace comes from the signed state, not the `X-Workspace-Id` header. Signed-in users only; API keys get 403.
+     * Called by the web `/oauth/callback` page with the provider\'s `code` and `state`. The workspace comes from the signed state, not the `X-Workspace-Id` header. The state also says whether this is a workspace connection or a person\'s own storage connection; for the latter `workspaceId` and `connection` are null and `personal` is true. Signed-in users only; API keys get 403.
      * Finish connecting a provider
      */
     async integrationsComplete(requestParameters: IntegrationsCompleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CompleteIntegrationConnectResponseDto> {
@@ -784,6 +879,151 @@ export class IntegrationsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for integrationsListTeamsChannels without sending the request
+     */
+    async integrationsListTeamsChannelsRequestOpts(requestParameters: IntegrationsListTeamsChannelsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling integrationsListTeamsChannels().'
+            );
+        }
+
+        if (requestParameters['teamId'] == null) {
+            throw new runtime.RequiredError(
+                'teamId',
+                'Required parameter "teamId" was null or undefined when calling integrationsListTeamsChannels().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['teamId'] != null) {
+            queryParameters['teamId'] = requestParameters['teamId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/integrations/connections/{id}/teams/channels`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Private and shared channels appear only when the connected user is a member.
+     * List a team\'s channels the connection can post to
+     */
+    async integrationsListTeamsChannelsRaw(requestParameters: IntegrationsListTeamsChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<TeamsChannelDto>>> {
+        const requestOptions = await this.integrationsListTeamsChannelsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(TeamsChannelDtoFromJSON));
+    }
+
+    /**
+     * Private and shared channels appear only when the connected user is a member.
+     * List a team\'s channels the connection can post to
+     */
+    async integrationsListTeamsChannels(requestParameters: IntegrationsListTeamsChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<TeamsChannelDto>> {
+        const response = await this.integrationsListTeamsChannelsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for integrationsListTeamsTeams without sending the request
+     */
+    async integrationsListTeamsTeamsRequestOpts(requestParameters: IntegrationsListTeamsTeamsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling integrationsListTeamsTeams().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/integrations/connections/{id}/teams/teams`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Teams the user is a direct member of, without archived ones.
+     * List the teams the connected Microsoft account belongs to
+     */
+    async integrationsListTeamsTeamsRaw(requestParameters: IntegrationsListTeamsTeamsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<TeamsTeamDto>>> {
+        const requestOptions = await this.integrationsListTeamsTeamsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(TeamsTeamDtoFromJSON));
+    }
+
+    /**
+     * Teams the user is a direct member of, without archived ones.
+     * List the teams the connected Microsoft account belongs to
+     */
+    async integrationsListTeamsTeams(requestParameters: IntegrationsListTeamsTeamsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<TeamsTeamDto>> {
+        const response = await this.integrationsListTeamsTeamsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for integrationsRetryJob without sending the request
      */
     async integrationsRetryJobRequestOpts(requestParameters: IntegrationsRetryJobRequest): Promise<runtime.RequestOpts> {
@@ -994,6 +1234,360 @@ export class IntegrationsApi extends runtime.BaseAPI {
         return await response.value();
     }
 
+    /**
+     * Creates request options for storageImportCreateDrivePickerSession without sending the request
+     */
+    async storageImportCreateDrivePickerSessionRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/integrations/import/google_drive/picker`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Returns a short-lived `drive.file` access token of your connected Google account plus the Picker key and app id, so the browser can let you choose a PDF. Signed-in users only; API keys get 403.
+     * Open the Google Picker on your own Drive
+     */
+    async storageImportCreateDrivePickerSessionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GoogleDrivePickerSessionDto>> {
+        const requestOptions = await this.storageImportCreateDrivePickerSessionRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GoogleDrivePickerSessionDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Returns a short-lived `drive.file` access token of your connected Google account plus the Picker key and app id, so the browser can let you choose a PDF. Signed-in users only; API keys get 403.
+     * Open the Google Picker on your own Drive
+     */
+    async storageImportCreateDrivePickerSession(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GoogleDrivePickerSessionDto> {
+        const response = await this.storageImportCreateDrivePickerSessionRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for storageImportGetPolicy without sending the request
+     */
+    async storageImportGetPolicyRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/integrations/import/policy`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Any member can read it. Signed-in users only; API keys get 403.
+     * Read which storage providers members may import from
+     */
+    async storageImportGetPolicyRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageImportPolicyDto>> {
+        const requestOptions = await this.storageImportGetPolicyRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StorageImportPolicyDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Any member can read it. Signed-in users only; API keys get 403.
+     * Read which storage providers members may import from
+     */
+    async storageImportGetPolicy(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageImportPolicyDto> {
+        const response = await this.storageImportGetPolicyRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for storageImportImportFile without sending the request
+     */
+    async storageImportImportFileRequestOpts(requestParameters: StorageImportImportFileRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['provider'] == null) {
+            throw new runtime.RequiredError(
+                'provider',
+                'Required parameter "provider" was null or undefined when calling storageImportImportFile().'
+            );
+        }
+
+        if (requestParameters['importStorageFileDto'] == null) {
+            throw new runtime.RequiredError(
+                'importStorageFileDto',
+                'Required parameter "importStorageFileDto" was null or undefined when calling storageImportImportFile().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/integrations/import/{provider}/file`;
+        urlPath = urlPath.replace('{provider}', encodeURIComponent(String(requestParameters['provider'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ImportStorageFileDtoToJSON(requestParameters['importStorageFileDto']),
+        };
+    }
+
+    /**
+     * Downloads the file with your own connection and returns its bytes. Only PDFs of at most 10 MB are accepted; both are checked against the downloaded bytes. Nothing is stored. Signed-in users only; API keys get 403.
+     * Import a PDF from your connected storage account
+     */
+    async storageImportImportFileRaw(requestParameters: StorageImportImportFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageImportedFileDto>> {
+        const requestOptions = await this.storageImportImportFileRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StorageImportedFileDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Downloads the file with your own connection and returns its bytes. Only PDFs of at most 10 MB are accepted; both are checked against the downloaded bytes. Nothing is stored. Signed-in users only; API keys get 403.
+     * Import a PDF from your connected storage account
+     */
+    async storageImportImportFile(requestParameters: StorageImportImportFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageImportedFileDto> {
+        const response = await this.storageImportImportFileRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for storageImportListFiles without sending the request
+     */
+    async storageImportListFilesRequestOpts(requestParameters: StorageImportListFilesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['provider'] == null) {
+            throw new runtime.RequiredError(
+                'provider',
+                'Required parameter "provider" was null or undefined when calling storageImportListFiles().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['folderId'] != null) {
+            queryParameters['folderId'] = requestParameters['folderId'];
+        }
+
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        if (requestParameters['q'] != null) {
+            queryParameters['q'] = requestParameters['q'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/integrations/import/{provider}/files`;
+        urlPath = urlPath.replace('{provider}', encodeURIComponent(String(requestParameters['provider'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Folders and PDF files of one folder, or with `q` the PDF files whose name matches anywhere in the account. Not available for Google Drive, whose files are chosen in the Google Picker. Signed-in users only; API keys get 403.
+     * Browse your connected storage account
+     */
+    async storageImportListFilesRaw(requestParameters: StorageImportListFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageImportListingDto>> {
+        const requestOptions = await this.storageImportListFilesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StorageImportListingDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Folders and PDF files of one folder, or with `q` the PDF files whose name matches anywhere in the account. Not available for Google Drive, whose files are chosen in the Google Picker. Signed-in users only; API keys get 403.
+     * Browse your connected storage account
+     */
+    async storageImportListFiles(requestParameters: StorageImportListFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageImportListingDto> {
+        const response = await this.storageImportListFilesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for storageImportListSources without sending the request
+     */
+    async storageImportListSourcesRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/integrations/import/sources`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * One entry per storage provider this workspace allows, with the state of your own connection to it: `ready`, `not_connected` or `needs_reauth`. Signed-in users only; API keys get 403.
+     * List storage providers you can import a PDF from
+     */
+    async storageImportListSourcesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<StorageImportSourceDto>>> {
+        const requestOptions = await this.storageImportListSourcesRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(StorageImportSourceDtoFromJSON));
+    }
+
+    /**
+     * One entry per storage provider this workspace allows, with the state of your own connection to it: `ready`, `not_connected` or `needs_reauth`. Signed-in users only; API keys get 403.
+     * List storage providers you can import a PDF from
+     */
+    async storageImportListSources(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<StorageImportSourceDto>> {
+        const response = await this.storageImportListSourcesRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for storageImportSetPolicy without sending the request
+     */
+    async storageImportSetPolicyRequestOpts(requestParameters: StorageImportSetPolicyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['updateStorageImportPolicyDto'] == null) {
+            throw new runtime.RequiredError(
+                'updateStorageImportPolicyDto',
+                'Required parameter "updateStorageImportPolicyDto" was null or undefined when calling storageImportSetPolicy().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
+        }
+
+
+        let urlPath = `/v1/integrations/import/policy`;
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateStorageImportPolicyDtoToJSON(requestParameters['updateStorageImportPolicyDto']),
+        };
+    }
+
+    /**
+     * Replaces the list of switched-off providers. Members\' own connections are untouched; they just cannot be used in this workspace. Owners and admins, signed in; API keys get 403.
+     * Set which storage providers members may import from
+     */
+    async storageImportSetPolicyRaw(requestParameters: StorageImportSetPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageImportPolicyDto>> {
+        const requestOptions = await this.storageImportSetPolicyRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StorageImportPolicyDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Replaces the list of switched-off providers. Members\' own connections are untouched; they just cannot be used in this workspace. Owners and admins, signed in; API keys get 403.
+     * Set which storage providers members may import from
+     */
+    async storageImportSetPolicy(requestParameters: StorageImportSetPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageImportPolicyDto> {
+        const response = await this.storageImportSetPolicyRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
 }
 
 /**
@@ -1005,6 +1599,8 @@ export const IntegrationsConnectProviderEnum = {
     DROPBOX: 'dropbox',
     BOX: 'box',
     SLACK: 'slack',
+    TEAMS: 'teams',
+    HUBSPOT: 'hubspot',
 } as const;
 export type IntegrationsConnectProviderEnum = typeof IntegrationsConnectProviderEnum[keyof typeof IntegrationsConnectProviderEnum];
 /**
@@ -1016,5 +1612,27 @@ export const IntegrationsListJobsProviderEnum = {
     DROPBOX: 'dropbox',
     BOX: 'box',
     SLACK: 'slack',
+    TEAMS: 'teams',
+    HUBSPOT: 'hubspot',
 } as const;
 export type IntegrationsListJobsProviderEnum = typeof IntegrationsListJobsProviderEnum[keyof typeof IntegrationsListJobsProviderEnum];
+/**
+ * @export
+ */
+export const StorageImportImportFileProviderEnum = {
+    GOOGLE_DRIVE: 'google_drive',
+    ONEDRIVE: 'onedrive',
+    DROPBOX: 'dropbox',
+    BOX: 'box',
+} as const;
+export type StorageImportImportFileProviderEnum = typeof StorageImportImportFileProviderEnum[keyof typeof StorageImportImportFileProviderEnum];
+/**
+ * @export
+ */
+export const StorageImportListFilesProviderEnum = {
+    GOOGLE_DRIVE: 'google_drive',
+    ONEDRIVE: 'onedrive',
+    DROPBOX: 'dropbox',
+    BOX: 'box',
+} as const;
+export type StorageImportListFilesProviderEnum = typeof StorageImportListFilesProviderEnum[keyof typeof StorageImportListFilesProviderEnum];

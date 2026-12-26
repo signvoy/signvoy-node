@@ -78,7 +78,7 @@ export class EmbedApi extends runtime.BaseAPI {
     }
 
     /**
-     * Mints a scoped, short-lived signing URL for a specific document recipient. Pass the returned `url` to an `<iframe src={url}>` or to the `@signvoy/react` `<SignvoyEmbed url={url} />` component. The document must be in `sent` state and the recipient must be `pending`.
+     * Mints a scoped, short-lived signing URL for a specific document recipient. Pass the returned `url` to an `<iframe src={url}>` or to the `@signvoy/react` `<SignvoyEmbed url={url} />` component. The document must be in `sent` state and the recipient must be `pending`. `origin` is required: the signing page refuses to be framed by any other origin, and posts its `signvoy:*` events to that origin only.
      * Create an embed session
      */
     async embedCreateSessionRaw(requestParameters: EmbedCreateSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmbedSessionResponseDto>> {
@@ -89,7 +89,7 @@ export class EmbedApi extends runtime.BaseAPI {
     }
 
     /**
-     * Mints a scoped, short-lived signing URL for a specific document recipient. Pass the returned `url` to an `<iframe src={url}>` or to the `@signvoy/react` `<SignvoyEmbed url={url} />` component. The document must be in `sent` state and the recipient must be `pending`.
+     * Mints a scoped, short-lived signing URL for a specific document recipient. Pass the returned `url` to an `<iframe src={url}>` or to the `@signvoy/react` `<SignvoyEmbed url={url} />` component. The document must be in `sent` state and the recipient must be `pending`. `origin` is required: the signing page refuses to be framed by any other origin, and posts its `signvoy:*` events to that origin only.
      * Create an embed session
      */
     async embedCreateSession(requestParameters: EmbedCreateSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmbedSessionResponseDto> {

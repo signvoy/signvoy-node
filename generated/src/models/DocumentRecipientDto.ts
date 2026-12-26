@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { RecipientVerificationDto } from './RecipientVerificationDto';
+import {
+    RecipientVerificationDtoFromJSON,
+    RecipientVerificationDtoFromJSONTyped,
+    RecipientVerificationDtoToJSON,
+    RecipientVerificationDtoToJSONTyped,
+} from './RecipientVerificationDto';
+
 /**
  * 
  * @export
@@ -83,6 +91,10 @@ export interface DocumentRecipientDto {
      * Recipient's profile photo. Only set for someone who has already signed, reviewed or declined a document from this workspace.
      */
     imageUrl?: string;
+    /**
+     * The check this recipient must pass before the document opens. Absent when there is none. The access code itself is never returned.
+     */
+    verification?: RecipientVerificationDto;
 }
 
 
@@ -150,6 +162,7 @@ export function DocumentRecipientDtoFromJSONTyped(json: any, ignoreDiscriminator
         'lastRemindedAt': json['lastRemindedAt'] == null ? undefined : json['lastRemindedAt'],
         'hasActiveSigningLink': json['hasActiveSigningLink'] == null ? undefined : json['hasActiveSigningLink'],
         'imageUrl': json['imageUrl'] == null ? undefined : json['imageUrl'],
+        'verification': json['verification'] == null ? undefined : RecipientVerificationDtoFromJSON(json['verification']),
     };
 }
 
@@ -180,6 +193,7 @@ export function DocumentRecipientDtoToJSONTyped(value?: DocumentRecipientDto | n
         'lastRemindedAt': value['lastRemindedAt'],
         'hasActiveSigningLink': value['hasActiveSigningLink'],
         'imageUrl': value['imageUrl'],
+        'verification': RecipientVerificationDtoToJSON(value['verification']),
     };
 }
 

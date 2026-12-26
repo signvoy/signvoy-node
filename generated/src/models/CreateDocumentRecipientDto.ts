@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { RecipientVerificationInputDto } from './RecipientVerificationInputDto';
+import {
+    RecipientVerificationInputDtoFromJSON,
+    RecipientVerificationInputDtoFromJSONTyped,
+    RecipientVerificationInputDtoToJSON,
+    RecipientVerificationInputDtoToJSONTyped,
+} from './RecipientVerificationInputDto';
+
 /**
  * 
  * @export
@@ -39,6 +47,10 @@ export interface CreateDocumentRecipientDto {
      * Position in the signing order. Signers default to the order set on their template role. For a `cc` this is also *when* the copy is sent: a position after every signer gets the certified final document, while a mid-order position gets the document as it stands at that step.
      */
     order?: number;
+    /**
+     * A check this recipient must pass before the document opens: nothing (default), an access code you give them yourself, or a one-time code emailed to them. Not available for a `cc`. When updating a draft, omit this to keep the recipient's current setting.
+     */
+    verification?: RecipientVerificationInputDto;
 }
 
 
@@ -77,6 +89,7 @@ export function CreateDocumentRecipientDtoFromJSONTyped(json: any, ignoreDiscrim
         'email': json['email'] == null ? undefined : json['email'],
         'type': json['type'] == null ? undefined : json['type'],
         'order': json['order'] == null ? undefined : json['order'],
+        'verification': json['verification'] == null ? undefined : RecipientVerificationInputDtoFromJSON(json['verification']),
     };
 }
 
@@ -96,6 +109,7 @@ export function CreateDocumentRecipientDtoToJSONTyped(value?: CreateDocumentReci
         'email': value['email'],
         'type': value['type'],
         'order': value['order'],
+        'verification': RecipientVerificationInputDtoToJSON(value['verification']),
     };
 }
 

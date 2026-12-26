@@ -13,9 +13,17 @@ All URIs are relative to *https://api.signvoy.com*
 | [**integrationsList**](IntegrationsApi.md#integrationslist) | **GET** /v1/integrations | List providers with their connection and bindings |
 | [**integrationsListJobs**](IntegrationsApi.md#integrationslistjobs) | **GET** /v1/integrations/jobs | List recent integration jobs |
 | [**integrationsListSlackChannels**](IntegrationsApi.md#integrationslistslackchannels) | **GET** /v1/integrations/connections/{id}/slack/channels | List Slack channels the connection can post to |
+| [**integrationsListTeamsChannels**](IntegrationsApi.md#integrationslistteamschannels) | **GET** /v1/integrations/connections/{id}/teams/channels | List a team\&#39;s channels the connection can post to |
+| [**integrationsListTeamsTeams**](IntegrationsApi.md#integrationslistteamsteams) | **GET** /v1/integrations/connections/{id}/teams/teams | List the teams the connected Microsoft account belongs to |
 | [**integrationsRetryJob**](IntegrationsApi.md#integrationsretryjob) | **POST** /v1/integrations/jobs/{id}/retry | Retry a job |
 | [**integrationsTestBinding**](IntegrationsApi.md#integrationstestbinding) | **POST** /v1/integrations/bindings/{id}/test | Test a binding |
 | [**integrationsUpdateBinding**](IntegrationsApi.md#integrationsupdatebinding) | **PATCH** /v1/integrations/bindings/{id} | Update a binding |
+| [**storageImportCreateDrivePickerSession**](IntegrationsApi.md#storageimportcreatedrivepickersession) | **POST** /v1/integrations/import/google_drive/picker | Open the Google Picker on your own Drive |
+| [**storageImportGetPolicy**](IntegrationsApi.md#storageimportgetpolicy) | **GET** /v1/integrations/import/policy | Read which storage providers members may import from |
+| [**storageImportImportFile**](IntegrationsApi.md#storageimportimportfile) | **POST** /v1/integrations/import/{provider}/file | Import a PDF from your connected storage account |
+| [**storageImportListFiles**](IntegrationsApi.md#storageimportlistfiles) | **GET** /v1/integrations/import/{provider}/files | Browse your connected storage account |
+| [**storageImportListSources**](IntegrationsApi.md#storageimportlistsources) | **GET** /v1/integrations/import/sources | List storage providers you can import a PDF from |
+| [**storageImportSetPolicy**](IntegrationsApi.md#storageimportsetpolicy) | **PATCH** /v1/integrations/import/policy | Set which storage providers members may import from |
 
 
 
@@ -25,7 +33,7 @@ All URIs are relative to *https://api.signvoy.com*
 
 Finish connecting a provider
 
-Called by the web &#x60;/oauth/callback&#x60; page with the provider\&#39;s &#x60;code&#x60; and &#x60;state&#x60;. The workspace comes from the signed state, not the &#x60;X-Workspace-Id&#x60; header. Signed-in users only; API keys get 403.
+Called by the web &#x60;/oauth/callback&#x60; page with the provider\&#39;s &#x60;code&#x60; and &#x60;state&#x60;. The workspace comes from the signed state, not the &#x60;X-Workspace-Id&#x60; header. The state also says whether this is a workspace connection or a person\&#39;s own storage connection; for the latter &#x60;workspaceId&#x60; and &#x60;connection&#x60; are null and &#x60;personal&#x60; is true. Signed-in users only; API keys get 403.
 
 ### Example
 
@@ -126,7 +134,7 @@ async function example() {
   const api = new IntegrationsApi(config);
 
   const body = {
-    // 'google_drive' | 'onedrive' | 'dropbox' | 'box' | 'slack'
+    // 'google_drive' | 'onedrive' | 'dropbox' | 'box' | 'slack' | 'teams' | 'hubspot'
     provider: provider_example,
     // StartIntegrationConnectDto
     startIntegrationConnectDto: ...,
@@ -149,7 +157,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **provider** | `google_drive`, `onedrive`, `dropbox`, `box`, `slack` |  | [Defaults to `undefined`] [Enum: google_drive, onedrive, dropbox, box, slack] |
+| **provider** | `google_drive`, `onedrive`, `dropbox`, `box`, `slack`, `teams`, `hubspot` |  | [Defaults to `undefined`] [Enum: google_drive, onedrive, dropbox, box, slack, teams, hubspot] |
 | **startIntegrationConnectDto** | [StartIntegrationConnectDto](StartIntegrationConnectDto.md) |  | |
 
 ### Return type
@@ -573,7 +581,7 @@ async function example() {
   const api = new IntegrationsApi(config);
 
   const body = {
-    // 'google_drive' | 'onedrive' | 'dropbox' | 'box' | 'slack' (optional)
+    // 'google_drive' | 'onedrive' | 'dropbox' | 'box' | 'slack' | 'teams' | 'hubspot' (optional)
     provider: provider_example,
     // string (optional)
     bindingId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
@@ -598,7 +606,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **provider** | `google_drive`, `onedrive`, `dropbox`, `box`, `slack` |  | [Optional] [Defaults to `undefined`] [Enum: google_drive, onedrive, dropbox, box, slack] |
+| **provider** | `google_drive`, `onedrive`, `dropbox`, `box`, `slack`, `teams`, `hubspot` |  | [Optional] [Defaults to `undefined`] [Enum: google_drive, onedrive, dropbox, box, slack, teams, hubspot] |
 | **bindingId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` |  | [Optional] [Defaults to `25`] |
 
@@ -680,6 +688,159 @@ example().catch(console.error);
 ### Return type
 
 [**Array&lt;SlackChannelDto&gt;**](SlackChannelDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## integrationsListTeamsChannels
+
+> Array&lt;TeamsChannelDto&gt; integrationsListTeamsChannels(id, teamId)
+
+List a team\&#39;s channels the connection can post to
+
+Private and shared channels appear only when the connected user is a member.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  IntegrationsApi,
+} from '@signvoy/node';
+import type { IntegrationsListTeamsChannelsRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // Configure HTTP bearer authorization: api-key
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new IntegrationsApi(config);
+
+  const body = {
+    // string | Microsoft Teams connection ID
+    id: id_example,
+    // string | Team ID
+    teamId: teamId_example,
+  } satisfies IntegrationsListTeamsChannelsRequest;
+
+  try {
+    const data = await api.integrationsListTeamsChannels(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | Microsoft Teams connection ID | [Defaults to `undefined`] |
+| **teamId** | `string` | Team ID | [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;TeamsChannelDto&gt;**](TeamsChannelDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## integrationsListTeamsTeams
+
+> Array&lt;TeamsTeamDto&gt; integrationsListTeamsTeams(id)
+
+List the teams the connected Microsoft account belongs to
+
+Teams the user is a direct member of, without archived ones.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  IntegrationsApi,
+} from '@signvoy/node';
+import type { IntegrationsListTeamsTeamsRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // Configure HTTP bearer authorization: api-key
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new IntegrationsApi(config);
+
+  const body = {
+    // string | Microsoft Teams connection ID
+    id: id_example,
+  } satisfies IntegrationsListTeamsTeamsRequest;
+
+  try {
+    const data = await api.integrationsListTeamsTeams(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | Microsoft Teams connection ID | [Defaults to `undefined`] |
+
+### Return type
+
+[**Array&lt;TeamsTeamDto&gt;**](TeamsTeamDto.md)
 
 ### Authorization
 
@@ -913,6 +1074,439 @@ example().catch(console.error);
 ### Authorization
 
 [clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## storageImportCreateDrivePickerSession
+
+> GoogleDrivePickerSessionDto storageImportCreateDrivePickerSession()
+
+Open the Google Picker on your own Drive
+
+Returns a short-lived &#x60;drive.file&#x60; access token of your connected Google account plus the Picker key and app id, so the browser can let you choose a PDF. Signed-in users only; API keys get 403.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  IntegrationsApi,
+} from '@signvoy/node';
+import type { StorageImportCreateDrivePickerSessionRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new IntegrationsApi(config);
+
+  try {
+    const data = await api.storageImportCreateDrivePickerSession();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GoogleDrivePickerSessionDto**](GoogleDrivePickerSessionDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **400** | You have not connected this provider, or it must be connected again (&#x60;code: IMPORT_RECONNECT_REQUIRED&#x60;) |  -  |
+| **403** | The workspace has switched this provider off (&#x60;code: IMPORT_PROVIDER_DISABLED&#x60;) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## storageImportGetPolicy
+
+> StorageImportPolicyDto storageImportGetPolicy()
+
+Read which storage providers members may import from
+
+Any member can read it. Signed-in users only; API keys get 403.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  IntegrationsApi,
+} from '@signvoy/node';
+import type { StorageImportGetPolicyRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new IntegrationsApi(config);
+
+  try {
+    const data = await api.storageImportGetPolicy();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**StorageImportPolicyDto**](StorageImportPolicyDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## storageImportImportFile
+
+> StorageImportedFileDto storageImportImportFile(provider, importStorageFileDto)
+
+Import a PDF from your connected storage account
+
+Downloads the file with your own connection and returns its bytes. Only PDFs of at most 10 MB are accepted; both are checked against the downloaded bytes. Nothing is stored. Signed-in users only; API keys get 403.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  IntegrationsApi,
+} from '@signvoy/node';
+import type { StorageImportImportFileRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new IntegrationsApi(config);
+
+  const body = {
+    // 'google_drive' | 'onedrive' | 'dropbox' | 'box'
+    provider: provider_example,
+    // ImportStorageFileDto
+    importStorageFileDto: ...,
+  } satisfies StorageImportImportFileRequest;
+
+  try {
+    const data = await api.storageImportImportFile(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **provider** | `google_drive`, `onedrive`, `dropbox`, `box` |  | [Defaults to `undefined`] [Enum: google_drive, onedrive, dropbox, box] |
+| **importStorageFileDto** | [ImportStorageFileDto](ImportStorageFileDto.md) |  | |
+
+### Return type
+
+[**StorageImportedFileDto**](StorageImportedFileDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **400** | Not a PDF (&#x60;IMPORT_NOT_PDF&#x60;), file gone (&#x60;IMPORT_FILE_UNAVAILABLE&#x60;), or: You have not connected this provider, or it must be connected again (&#x60;code: IMPORT_RECONNECT_REQUIRED&#x60;) |  -  |
+| **403** | The workspace has switched this provider off (&#x60;code: IMPORT_PROVIDER_DISABLED&#x60;) |  -  |
+| **413** | Larger than 10 MB (&#x60;IMPORT_TOO_LARGE&#x60;) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## storageImportListFiles
+
+> StorageImportListingDto storageImportListFiles(provider, folderId, cursor, q)
+
+Browse your connected storage account
+
+Folders and PDF files of one folder, or with &#x60;q&#x60; the PDF files whose name matches anywhere in the account. Not available for Google Drive, whose files are chosen in the Google Picker. Signed-in users only; API keys get 403.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  IntegrationsApi,
+} from '@signvoy/node';
+import type { StorageImportListFilesRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new IntegrationsApi(config);
+
+  const body = {
+    // 'google_drive' | 'onedrive' | 'dropbox' | 'box'
+    provider: provider_example,
+    // string | Folder to list, an `id` from a previous listing. Omit for the top of the account. (optional)
+    folderId: folderId_example,
+    // string | `nextCursor` of the previous page, sent with the same `folderId` and `q`. (optional)
+    cursor: cursor_example,
+    // string | Search PDF file names across the account instead of listing a folder. (optional)
+    q: q_example,
+  } satisfies StorageImportListFilesRequest;
+
+  try {
+    const data = await api.storageImportListFiles(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **provider** | `google_drive`, `onedrive`, `dropbox`, `box` |  | [Defaults to `undefined`] [Enum: google_drive, onedrive, dropbox, box] |
+| **folderId** | `string` | Folder to list, an &#x60;id&#x60; from a previous listing. Omit for the top of the account. | [Optional] [Defaults to `undefined`] |
+| **cursor** | `string` | &#x60;nextCursor&#x60; of the previous page, sent with the same &#x60;folderId&#x60; and &#x60;q&#x60;. | [Optional] [Defaults to `undefined`] |
+| **q** | `string` | Search PDF file names across the account instead of listing a folder. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**StorageImportListingDto**](StorageImportListingDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **400** | You have not connected this provider, or it must be connected again (&#x60;code: IMPORT_RECONNECT_REQUIRED&#x60;) |  -  |
+| **403** | The workspace has switched this provider off (&#x60;code: IMPORT_PROVIDER_DISABLED&#x60;) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## storageImportListSources
+
+> Array&lt;StorageImportSourceDto&gt; storageImportListSources()
+
+List storage providers you can import a PDF from
+
+One entry per storage provider this workspace allows, with the state of your own connection to it: &#x60;ready&#x60;, &#x60;not_connected&#x60; or &#x60;needs_reauth&#x60;. Signed-in users only; API keys get 403.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  IntegrationsApi,
+} from '@signvoy/node';
+import type { StorageImportListSourcesRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new IntegrationsApi(config);
+
+  try {
+    const data = await api.storageImportListSources();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**Array&lt;StorageImportSourceDto&gt;**](StorageImportSourceDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## storageImportSetPolicy
+
+> StorageImportPolicyDto storageImportSetPolicy(updateStorageImportPolicyDto)
+
+Set which storage providers members may import from
+
+Replaces the list of switched-off providers. Members\&#39; own connections are untouched; they just cannot be used in this workspace. Owners and admins, signed in; API keys get 403.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  IntegrationsApi,
+} from '@signvoy/node';
+import type { StorageImportSetPolicyRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // To configure API key authorization: workspace-id
+    apiKey: "YOUR API KEY",
+  });
+  const api = new IntegrationsApi(config);
+
+  const body = {
+    // UpdateStorageImportPolicyDto
+    updateStorageImportPolicyDto: ...,
+  } satisfies StorageImportSetPolicyRequest;
+
+  try {
+    const data = await api.storageImportSetPolicy(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **updateStorageImportPolicyDto** | [UpdateStorageImportPolicyDto](UpdateStorageImportPolicyDto.md) |  | |
+
+### Return type
+
+[**StorageImportPolicyDto**](StorageImportPolicyDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
 
 ### HTTP request headers
 

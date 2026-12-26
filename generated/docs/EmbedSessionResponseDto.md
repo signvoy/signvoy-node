@@ -10,6 +10,7 @@ Name | Type
 `expiresAt` | Date
 `documentId` | string
 `documentRecipientId` | string
+`origin` | string
 
 ## Example
 
@@ -18,10 +19,11 @@ import type { EmbedSessionResponseDto } from '@signvoy/node'
 
 // TODO: Update the object below with actual values
 const example = {
-  "url": https://signvoy.com/sign/abc123?embed=1,
+  "url": https://signvoy.com/sign/abc123?embed=v1.eyJvIjoiaHR0cHM6Ly9hcHAuZXhhbXBsZS5jb20ifQ.c2lnbmF0dXJl,
   "expiresAt": null,
   "documentId": null,
   "documentRecipientId": null,
+  "origin": https://app.example.com,
 } satisfies EmbedSessionResponseDto
 
 console.log(example)
