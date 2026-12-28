@@ -141,6 +141,10 @@ export interface DocumentDto {
      */
     externalReference?: DocumentExternalReferenceDto;
     /**
+     * What the sender filled in, by field key. Absent when the template asks the sender for nothing. Every value is a string; a checkbox group's is a JSON array of the option values chosen, or empty for none.
+     */
+    senderValues?: { [key: string]: string; };
+    /**
      * 
      */
     recipients: Array<DocumentRecipientDto>;
@@ -234,6 +238,7 @@ export function DocumentDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'reminderCount': json['reminderCount'],
         'lastReminderAt': json['lastReminderAt'] == null ? undefined : json['lastReminderAt'],
         'externalReference': json['externalReference'] == null ? undefined : DocumentExternalReferenceDtoFromJSON(json['externalReference']),
+        'senderValues': json['senderValues'] == null ? undefined : json['senderValues'],
         'recipients': ((json['recipients'] as Array<any>).map(DocumentRecipientDtoFromJSON)),
         'previewPins': json['previewPins'] == null ? undefined : ((json['previewPins'] as Array<any>).map(DocumentDtoPreviewPinsInnerFromJSON)),
         'sendBlockers': ((json['sendBlockers'] as Array<any>).map(DocumentDtoSendBlockersInnerFromJSON)),
@@ -274,6 +279,7 @@ export function DocumentDtoToJSONTyped(value?: DocumentDto | null, ignoreDiscrim
         'reminderCount': value['reminderCount'],
         'lastReminderAt': value['lastReminderAt'],
         'externalReference': DocumentExternalReferenceDtoToJSON(value['externalReference']),
+        'senderValues': value['senderValues'],
         'recipients': ((value['recipients'] as Array<any>).map(DocumentRecipientDtoToJSON)),
         'previewPins': value['previewPins'] == null ? undefined : ((value['previewPins'] as Array<any>).map(DocumentDtoPreviewPinsInnerToJSON)),
         'sendBlockers': ((value['sendBlockers'] as Array<any>).map(DocumentDtoSendBlockersInnerToJSON)),

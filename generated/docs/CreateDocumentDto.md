@@ -13,6 +13,7 @@ Name | Type
 `routingMode` | string
 `reminders` | [ReminderSettingsDto](ReminderSettingsDto.md)
 `expiry` | [ExpirySettingsDto](ExpirySettingsDto.md)
+`senderValues` | [{ [key: string]: CreateDocumentDtoSenderValuesValue; }](CreateDocumentDtoSenderValuesValue.md)
 `recipients` | [Array&lt;CreateDocumentRecipientDto&gt;](CreateDocumentRecipientDto.md)
 
 ## Example
@@ -29,6 +30,7 @@ const example = {
   "routingMode": null,
   "reminders": null,
   "expiry": null,
+  "senderValues": {"monthly_fee":2500,"start_date":"2026-01-15","billing":"monthly","contact_by":"[\"email\",\"phone\"]"},
   "recipients": null,
 } satisfies CreateDocumentDto
 

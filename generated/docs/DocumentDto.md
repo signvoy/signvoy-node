@@ -29,6 +29,7 @@ Name | Type
 `reminderCount` | number
 `lastReminderAt` | number
 `externalReference` | [DocumentExternalReferenceDto](DocumentExternalReferenceDto.md)
+`senderValues` | { [key: string]: string; }
 `recipients` | [Array&lt;DocumentRecipientDto&gt;](DocumentRecipientDto.md)
 `previewPins` | [Array&lt;DocumentDtoPreviewPinsInner&gt;](DocumentDtoPreviewPinsInner.md)
 `sendBlockers` | [Array&lt;DocumentDtoSendBlockersInner&gt;](DocumentDtoSendBlockersInner.md)
@@ -63,6 +64,7 @@ const example = {
   "reminderCount": null,
   "lastReminderAt": null,
   "externalReference": null,
+  "senderValues": {"monthly_fee":"2500"},
   "recipients": null,
   "previewPins": null,
   "sendBlockers": null,

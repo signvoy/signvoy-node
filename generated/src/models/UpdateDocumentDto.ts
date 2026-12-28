@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CreateDocumentDtoSenderValuesValue } from './CreateDocumentDtoSenderValuesValue';
+import {
+    CreateDocumentDtoSenderValuesValueFromJSON,
+    CreateDocumentDtoSenderValuesValueFromJSONTyped,
+    CreateDocumentDtoSenderValuesValueToJSON,
+    CreateDocumentDtoSenderValuesValueToJSONTyped,
+} from './CreateDocumentDtoSenderValuesValue';
 import type { ExpirySettingsDto } from './ExpirySettingsDto';
 import {
     ExpirySettingsDtoFromJSON,
@@ -66,6 +73,10 @@ export interface UpdateDocumentDto {
      */
     expiry?: ExpirySettingsDto;
     /**
+     * Values for the template fields the sender fills in, keyed by field key. These are the fields whose `recipientKey` is `"$sender"` in the template version's content. Every signer sees them as fixed text. A field left out takes the template's default; an empty string leaves an optional field blank. Dates are `YYYY-MM-DD`; a dropdown takes one of its options and a radio group the `value` of one of its options. A checkbox group takes a JSON array of option values, written as a string: `"[\"email\",\"phone\"]"`. When updating a document, only the keys sent change.
+     */
+    senderValues?: { [key: string]: CreateDocumentDtoSenderValuesValue; };
+    /**
      * Everyone involved with the document, in signing order — those who sign, those who must view and confirm, and those who just receive a copy. At least one must sign or view.
      */
     recipients?: Array<CreateDocumentRecipientDto>;
@@ -105,6 +116,7 @@ export function UpdateDocumentDtoFromJSONTyped(json: any, ignoreDiscriminator: b
         'routingMode': json['routingMode'] == null ? undefined : json['routingMode'],
         'reminders': json['reminders'] == null ? undefined : ReminderSettingsDtoFromJSON(json['reminders']),
         'expiry': json['expiry'] == null ? undefined : ExpirySettingsDtoFromJSON(json['expiry']),
+        'senderValues': json['senderValues'] == null ? undefined : (mapValues(json['senderValues'], CreateDocumentDtoSenderValuesValueFromJSON)),
         'recipients': json['recipients'] == null ? undefined : ((json['recipients'] as Array<any>).map(CreateDocumentRecipientDtoFromJSON)),
     };
 }
@@ -126,6 +138,7 @@ export function UpdateDocumentDtoToJSONTyped(value?: UpdateDocumentDto | null, i
         'routingMode': value['routingMode'],
         'reminders': ReminderSettingsDtoToJSON(value['reminders']),
         'expiry': ExpirySettingsDtoToJSON(value['expiry']),
+        'senderValues': value['senderValues'] == null ? undefined : (mapValues(value['senderValues'], CreateDocumentDtoSenderValuesValueToJSON)),
         'recipients': value['recipients'] == null ? undefined : ((value['recipients'] as Array<any>).map(CreateDocumentRecipientDtoToJSON)),
     };
 }

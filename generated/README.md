@@ -227,6 +227,7 @@ All URIs are relative to *https://api.signvoy.com*
 - [CreateApiKeyDto](docs/CreateApiKeyDto.md)
 - [CreateContactDto](docs/CreateContactDto.md)
 - [CreateDocumentDto](docs/CreateDocumentDto.md)
+- [CreateDocumentDtoSenderValuesValue](docs/CreateDocumentDtoSenderValuesValue.md)
 - [CreateDocumentRecipientDto](docs/CreateDocumentRecipientDto.md)
 - [CreateEmbedSessionDto](docs/CreateEmbedSessionDto.md)
 - [CreateIntegrationBindingDto](docs/CreateIntegrationBindingDto.md)

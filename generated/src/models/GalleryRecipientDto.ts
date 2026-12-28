@@ -35,7 +35,23 @@ export interface GalleryRecipientDto {
      * Signing order (0-based)
      */
     order: number;
+    /**
+     * What they do with the document: sign it, only receive a copy (`cc`), or only view it. Absent means signer.
+     */
+    type?: GalleryRecipientDtoTypeEnum;
 }
+
+
+/**
+ * @export
+ */
+export const GalleryRecipientDtoTypeEnum = {
+    SIGNER: 'signer',
+    CC: 'cc',
+    VIEWER: 'viewer',
+} as const;
+export type GalleryRecipientDtoTypeEnum = typeof GalleryRecipientDtoTypeEnum[keyof typeof GalleryRecipientDtoTypeEnum];
+
 
 /**
  * Check if a given object implements the GalleryRecipientDto interface.
@@ -62,6 +78,7 @@ export function GalleryRecipientDtoFromJSONTyped(json: any, ignoreDiscriminator:
         'name': json['name'],
         'color': json['color'],
         'order': json['order'],
+        'type': json['type'] == null ? undefined : json['type'],
     };
 }
 
@@ -80,6 +97,7 @@ export function GalleryRecipientDtoToJSONTyped(value?: GalleryRecipientDto | nul
         'name': value['name'],
         'color': value['color'],
         'order': value['order'],
+        'type': value['type'],
     };
 }
 

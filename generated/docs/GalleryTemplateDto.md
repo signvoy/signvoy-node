@@ -16,6 +16,11 @@ Name | Type
 `pageCount` | number
 `planTier` | string
 `sortOrder` | number
+`featured` | boolean
+`jurisdiction` | string
+`license` | string
+`attribution` | string
+`sourceUrl` | string
 `sourceKind` | string
 `recipients` | [Array&lt;GalleryRecipientDto&gt;](GalleryRecipientDto.md)
 `fieldCount` | number
@@ -39,6 +44,11 @@ const example = {
   "pageCount": null,
   "planTier": null,
   "sortOrder": null,
+  "featured": null,
+  "jurisdiction": null,
+  "license": null,
+  "attribution": null,
+  "sourceUrl": null,
   "sourceKind": null,
   "recipients": null,
   "fieldCount": null,

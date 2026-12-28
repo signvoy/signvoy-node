@@ -44,7 +44,7 @@ export interface GalleryTemplateDto {
      */
     description: string;
     /**
-     * 
+     * Category slug, e.g. `employment-hr`
      */
     category: string;
     /**
@@ -68,11 +68,31 @@ export interface GalleryTemplateDto {
      */
     sortOrder: number;
     /**
+     * Featured entries are listed first, then by `sortOrder`.
+     */
+    featured: boolean;
+    /**
+     * Where the text is written for, e.g. `US` or `US-CA`. Absent for jurisdiction-neutral templates.
+     */
+    jurisdiction?: string;
+    /**
+     * Licence of the source text, e.g. `CC-BY-4.0`.
+     */
+    license?: string;
+    /**
+     * Credit line the licence requires.
+     */
+    attribution?: string;
+    /**
+     * Where the source text was published.
+     */
+    sourceUrl?: string;
+    /**
      * `document` for content-native rich-text templates, `pdf` for templates built on an uploaded file.
      */
     sourceKind: GalleryTemplateDtoSourceKindEnum;
     /**
-     * Signers, with the colours their fields are drawn in.
+     * Everyone on the template, with the colours their fields are drawn in.
      */
     recipients: Array<GalleryRecipientDto>;
     /**
@@ -114,6 +134,7 @@ export function instanceOfGalleryTemplateDto(value: object): value is GalleryTem
     if (!('pageCount' in value) || value['pageCount'] === undefined) return false;
     if (!('planTier' in value) || value['planTier'] === undefined) return false;
     if (!('sortOrder' in value) || value['sortOrder'] === undefined) return false;
+    if (!('featured' in value) || value['featured'] === undefined) return false;
     if (!('sourceKind' in value) || value['sourceKind'] === undefined) return false;
     if (!('recipients' in value) || value['recipients'] === undefined) return false;
     if (!('fieldCount' in value) || value['fieldCount'] === undefined) return false;
@@ -140,6 +161,11 @@ export function GalleryTemplateDtoFromJSONTyped(json: any, ignoreDiscriminator: 
         'pageCount': json['pageCount'],
         'planTier': json['planTier'],
         'sortOrder': json['sortOrder'],
+        'featured': json['featured'],
+        'jurisdiction': json['jurisdiction'] == null ? undefined : json['jurisdiction'],
+        'license': json['license'] == null ? undefined : json['license'],
+        'attribution': json['attribution'] == null ? undefined : json['attribution'],
+        'sourceUrl': json['sourceUrl'] == null ? undefined : json['sourceUrl'],
         'sourceKind': json['sourceKind'],
         'recipients': ((json['recipients'] as Array<any>).map(GalleryRecipientDtoFromJSON)),
         'fieldCount': json['fieldCount'],
@@ -169,6 +195,11 @@ export function GalleryTemplateDtoToJSONTyped(value?: GalleryTemplateDto | null,
         'pageCount': value['pageCount'],
         'planTier': value['planTier'],
         'sortOrder': value['sortOrder'],
+        'featured': value['featured'],
+        'jurisdiction': value['jurisdiction'],
+        'license': value['license'],
+        'attribution': value['attribution'],
+        'sourceUrl': value['sourceUrl'],
         'sourceKind': value['sourceKind'],
         'recipients': ((value['recipients'] as Array<any>).map(GalleryRecipientDtoToJSON)),
         'fieldCount': value['fieldCount'],

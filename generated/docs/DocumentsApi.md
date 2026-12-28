@@ -409,6 +409,7 @@ example().catch(console.error);
 | **400** | Invalid input data, an unknown role key, an archived template, a reusable template with no published version (&#x60;NO_PUBLISHED_VERSION&#x60;), or a one-off template whose draft has blocking rule diagnostics. |  -  |
 | **401** | Unauthorized - Invalid or missing JWT token |  -  |
 | **404** | Template not found |  -  |
+| **422** | The sender\&#39;s fields are not filled in properly: &#x60;SENDER_VALUES_MISSING&#x60; lists the required ones left out in &#x60;fields&#x60;; &#x60;SENDER_VALUES_INVALID&#x60; lists unknown keys and values that do not fit in &#x60;issues&#x60;. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -1042,6 +1043,7 @@ example().catch(console.error);
 | **400** | Invalid input or document not in draft state |  -  |
 | **403** | Forbidden - Not the document owner |  -  |
 | **404** | Document not found |  -  |
+| **422** | The sender\&#39;s fields are not filled in properly: &#x60;SENDER_VALUES_MISSING&#x60; lists the required ones left out in &#x60;fields&#x60;; &#x60;SENDER_VALUES_INVALID&#x60; lists unknown keys and values that do not fit in &#x60;issues&#x60;. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

@@ -10,6 +10,7 @@ Name | Type
 `name` | string
 `color` | string
 `order` | number
+`type` | string
 
 ## Example
 
@@ -22,6 +23,7 @@ const example = {
   "name": null,
   "color": null,
   "order": null,
+  "type": null,
 } satisfies GalleryRecipientDto
 
 console.log(example)

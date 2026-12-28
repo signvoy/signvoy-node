@@ -31,6 +31,7 @@ docs/ContactsApi.md
 docs/CreateApiKeyDto.md
 docs/CreateContactDto.md
 docs/CreateDocumentDto.md
+docs/CreateDocumentDtoSenderValuesValue.md
 docs/CreateDocumentRecipientDto.md
 docs/CreateEmbedSessionDto.md
 docs/CreateIntegrationBindingDto.md
@@ -185,6 +186,7 @@ src/models/ContactSuggestionDto.ts
 src/models/CreateApiKeyDto.ts
 src/models/CreateContactDto.ts
 src/models/CreateDocumentDto.ts
+src/models/CreateDocumentDtoSenderValuesValue.ts
 src/models/CreateDocumentRecipientDto.ts
 src/models/CreateEmbedSessionDto.ts
 src/models/CreateIntegrationBindingDto.ts

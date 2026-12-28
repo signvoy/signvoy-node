@@ -24,6 +24,7 @@ export * from './ContactSuggestionDto';
 export * from './CreateApiKeyDto';
 export * from './CreateContactDto';
 export * from './CreateDocumentDto';
+export * from './CreateDocumentDtoSenderValuesValue';
 export * from './CreateDocumentRecipientDto';
 export * from './CreateEmbedSessionDto';
 export * from './CreateIntegrationBindingDto';
