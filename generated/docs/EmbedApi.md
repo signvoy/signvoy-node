@@ -75,7 +75,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | Embed session created — includes the signing URL |  -  |
-| **400** | Missing or invalid &#x60;origin&#x60;, document not in \&#39;sent\&#39; state, or recipient already signed |  -  |
+| **400** | Missing or invalid &#x60;origin&#x60;, document not in \&#39;sent\&#39; or \&#39;in_progress\&#39; state, or recipient already signed |  -  |
 | **403** | Document does not belong to this workspace |  -  |
 | **404** | Document or recipient not found |  -  |
 | **503** | Embedded signing is not configured on this server |  -  |
