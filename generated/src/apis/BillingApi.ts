@@ -121,10 +121,6 @@ export class BillingApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/billing/plan`;
 
@@ -182,10 +178,6 @@ export class BillingApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/billing/checkout`;
 
@@ -241,10 +233,6 @@ export class BillingApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/billing/checkout/{sessionId}`;
         urlPath = urlPath.replace('{sessionId}', encodeURIComponent(String(requestParameters['sessionId'])));
@@ -293,10 +281,6 @@ export class BillingApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/billing/portal`;
 
@@ -344,10 +328,6 @@ export class BillingApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/billing`;
 
@@ -404,10 +384,6 @@ export class BillingApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/billing/seats`;
 

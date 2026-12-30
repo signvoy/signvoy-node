@@ -8,11 +8,13 @@ All URIs are relative to *https://api.signvoy.com*
 | [**integrationsConnect**](IntegrationsApi.md#integrationsconnect) | **POST** /v1/integrations/{provider}/connect | Start connecting a provider |
 | [**integrationsCreateBinding**](IntegrationsApi.md#integrationscreatebinding) | **POST** /v1/integrations/bindings | Create a binding |
 | [**integrationsCreateDrivePickerSession**](IntegrationsApi.md#integrationscreatedrivepickersession) | **POST** /v1/integrations/connections/{id}/google-drive/picker | Open the Google Drive folder picker |
+| [**integrationsCreateStorageFolder**](IntegrationsApi.md#integrationscreatestoragefolder) | **POST** /v1/integrations/connections/{id}/folders | Create a folder in a connected storage account |
 | [**integrationsDeleteBinding**](IntegrationsApi.md#integrationsdeletebinding) | **DELETE** /v1/integrations/bindings/{id} | Delete a binding |
 | [**integrationsDisconnect**](IntegrationsApi.md#integrationsdisconnect) | **DELETE** /v1/integrations/connections/{id} | Disconnect a provider |
 | [**integrationsList**](IntegrationsApi.md#integrationslist) | **GET** /v1/integrations | List providers with their connection and bindings |
 | [**integrationsListJobs**](IntegrationsApi.md#integrationslistjobs) | **GET** /v1/integrations/jobs | List recent integration jobs |
 | [**integrationsListSlackChannels**](IntegrationsApi.md#integrationslistslackchannels) | **GET** /v1/integrations/connections/{id}/slack/channels | List Slack channels the connection can post to |
+| [**integrationsListStorageFolders**](IntegrationsApi.md#integrationsliststoragefolders) | **GET** /v1/integrations/connections/{id}/folders | List folders of a connected storage account |
 | [**integrationsListTeamsChannels**](IntegrationsApi.md#integrationslistteamschannels) | **GET** /v1/integrations/connections/{id}/teams/channels | List a team\&#39;s channels the connection can post to |
 | [**integrationsListTeamsTeams**](IntegrationsApi.md#integrationslistteamsteams) | **GET** /v1/integrations/connections/{id}/teams/teams | List the teams the connected Microsoft account belongs to |
 | [**integrationsRetryJob**](IntegrationsApi.md#integrationsretryjob) | **POST** /v1/integrations/jobs/{id}/retry | Retry a job |
@@ -33,7 +35,7 @@ All URIs are relative to *https://api.signvoy.com*
 
 Finish connecting a provider
 
-Called by the web &#x60;/oauth/callback&#x60; page with the provider\&#39;s &#x60;code&#x60; and &#x60;state&#x60;. The workspace comes from the signed state, not the &#x60;X-Workspace-Id&#x60; header. The state also says whether this is a workspace connection or a person\&#39;s own storage connection; for the latter &#x60;workspaceId&#x60; and &#x60;connection&#x60; are null and &#x60;personal&#x60; is true. Signed-in users only; API keys get 403.
+Called by the web &#x60;/oauth/callback&#x60; page with the provider\&#39;s &#x60;code&#x60; and &#x60;state&#x60;. The workspace comes from the signed state. The state also says whether this is a workspace connection or a person\&#39;s own storage connection; for the latter &#x60;workspaceId&#x60; and &#x60;connection&#x60; are null and &#x60;personal&#x60; is true. Signed-in users only; API keys get 403.
 
 ### Example
 
@@ -51,8 +53,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -86,7 +86,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -128,8 +128,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -166,7 +164,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -207,8 +205,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -242,7 +238,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -282,8 +278,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -317,7 +311,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -330,6 +324,83 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **200** |  |  -  |
 | **400** | Not a Drive connection, access expired, or the picker is not configured |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## integrationsCreateStorageFolder
+
+> StorageFolderDto integrationsCreateStorageFolder(id, createStorageFolderDto)
+
+Create a folder in a connected storage account
+
+Creates a folder in the connected OneDrive, Dropbox or Box account while an admin chooses where signed documents are saved. A folder that already has the name is returned instead. Signed-in users only; API keys get 403.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  IntegrationsApi,
+} from '@signvoy/node';
+import type { IntegrationsCreateStorageFolderRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // Configure HTTP bearer authorization: api-key
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new IntegrationsApi(config);
+
+  const body = {
+    // string | OneDrive, Dropbox or Box connection ID
+    id: id_example,
+    // CreateStorageFolderDto
+    createStorageFolderDto: ...,
+  } satisfies IntegrationsCreateStorageFolderRequest;
+
+  try {
+    const data = await api.integrationsCreateStorageFolder(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | OneDrive, Dropbox or Box connection ID | [Defaults to `undefined`] |
+| **createStorageFolderDto** | [CreateStorageFolderDto](CreateStorageFolderDto.md) |  | |
+
+### Return type
+
+[**StorageFolderDto**](StorageFolderDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** |  |  -  |
+| **400** | Not a storage connection, access expired, or the folder cannot be created there |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -358,8 +429,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -393,7 +462,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -433,8 +502,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -468,7 +535,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -508,8 +575,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -535,7 +600,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -575,8 +640,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -616,7 +679,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -656,8 +719,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -691,7 +752,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -703,6 +764,86 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## integrationsListStorageFolders
+
+> StorageFolderListingDto integrationsListStorageFolders(id, folderId, cursor)
+
+List folders of a connected storage account
+
+Folders of the connected OneDrive, Dropbox or Box account, one level at a time, so an admin can choose where signed documents are saved. Google Drive uses its own picker. Signed-in users only; API keys get 403.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  IntegrationsApi,
+} from '@signvoy/node';
+import type { IntegrationsListStorageFoldersRequest } from '@signvoy/node';
+
+async function example() {
+  console.log("🚀 Testing @signvoy/node SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: clerk-jwt
+    accessToken: "YOUR BEARER TOKEN",
+    // Configure HTTP bearer authorization: api-key
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new IntegrationsApi(config);
+
+  const body = {
+    // string | OneDrive, Dropbox or Box connection ID
+    id: id_example,
+    // string | Folder to look inside, an `id` from a previous listing. Omit for the top of the account. (optional)
+    folderId: folderId_example,
+    // string | `nextCursor` of the previous page, sent with the same `folderId`. (optional)
+    cursor: cursor_example,
+  } satisfies IntegrationsListStorageFoldersRequest;
+
+  try {
+    const data = await api.integrationsListStorageFolders(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | `string` | OneDrive, Dropbox or Box connection ID | [Defaults to `undefined`] |
+| **folderId** | `string` | Folder to look inside, an &#x60;id&#x60; from a previous listing. Omit for the top of the account. | [Optional] [Defaults to `undefined`] |
+| **cursor** | `string` | &#x60;nextCursor&#x60; of the previous page, sent with the same &#x60;folderId&#x60;. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**StorageFolderListingDto**](StorageFolderListingDto.md)
+
+### Authorization
+
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **400** | Not a browsable storage connection, access expired, or the folder is gone |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -731,8 +872,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -769,7 +908,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -809,8 +948,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -844,7 +981,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -884,8 +1021,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -919,7 +1054,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -960,8 +1095,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -995,7 +1128,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -1035,8 +1168,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -1073,7 +1204,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -1111,8 +1242,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -1138,7 +1267,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -1178,8 +1307,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -1205,7 +1332,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -1243,8 +1370,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -1281,7 +1406,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -1322,8 +1447,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -1366,7 +1489,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -1406,8 +1529,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -1433,7 +1554,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -1471,8 +1592,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new IntegrationsApi(config);
 
@@ -1506,7 +1625,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 

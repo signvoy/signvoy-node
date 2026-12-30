@@ -25,8 +25,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new APIKeysApi(config);
 
@@ -107,11 +105,13 @@ All URIs are relative to *https://api.signvoy.com*
 *IntegrationsApi* | [**integrationsConnect**](docs/IntegrationsApi.md#integrationsconnect) | **POST** /v1/integrations/{provider}/connect | Start connecting a provider
 *IntegrationsApi* | [**integrationsCreateBinding**](docs/IntegrationsApi.md#integrationscreatebinding) | **POST** /v1/integrations/bindings | Create a binding
 *IntegrationsApi* | [**integrationsCreateDrivePickerSession**](docs/IntegrationsApi.md#integrationscreatedrivepickersession) | **POST** /v1/integrations/connections/{id}/google-drive/picker | Open the Google Drive folder picker
+*IntegrationsApi* | [**integrationsCreateStorageFolder**](docs/IntegrationsApi.md#integrationscreatestoragefolder) | **POST** /v1/integrations/connections/{id}/folders | Create a folder in a connected storage account
 *IntegrationsApi* | [**integrationsDeleteBinding**](docs/IntegrationsApi.md#integrationsdeletebinding) | **DELETE** /v1/integrations/bindings/{id} | Delete a binding
 *IntegrationsApi* | [**integrationsDisconnect**](docs/IntegrationsApi.md#integrationsdisconnect) | **DELETE** /v1/integrations/connections/{id} | Disconnect a provider
 *IntegrationsApi* | [**integrationsList**](docs/IntegrationsApi.md#integrationslist) | **GET** /v1/integrations | List providers with their connection and bindings
 *IntegrationsApi* | [**integrationsListJobs**](docs/IntegrationsApi.md#integrationslistjobs) | **GET** /v1/integrations/jobs | List recent integration jobs
 *IntegrationsApi* | [**integrationsListSlackChannels**](docs/IntegrationsApi.md#integrationslistslackchannels) | **GET** /v1/integrations/connections/{id}/slack/channels | List Slack channels the connection can post to
+*IntegrationsApi* | [**integrationsListStorageFolders**](docs/IntegrationsApi.md#integrationsliststoragefolders) | **GET** /v1/integrations/connections/{id}/folders | List folders of a connected storage account
 *IntegrationsApi* | [**integrationsListTeamsChannels**](docs/IntegrationsApi.md#integrationslistteamschannels) | **GET** /v1/integrations/connections/{id}/teams/channels | List a team\&#39;s channels the connection can post to
 *IntegrationsApi* | [**integrationsListTeamsTeams**](docs/IntegrationsApi.md#integrationslistteamsteams) | **GET** /v1/integrations/connections/{id}/teams/teams | List the teams the connected Microsoft account belongs to
 *IntegrationsApi* | [**integrationsRetryJob**](docs/IntegrationsApi.md#integrationsretryjob) | **POST** /v1/integrations/jobs/{id}/retry | Retry a job
@@ -231,6 +231,7 @@ All URIs are relative to *https://api.signvoy.com*
 - [CreateDocumentRecipientDto](docs/CreateDocumentRecipientDto.md)
 - [CreateEmbedSessionDto](docs/CreateEmbedSessionDto.md)
 - [CreateIntegrationBindingDto](docs/CreateIntegrationBindingDto.md)
+- [CreateStorageFolderDto](docs/CreateStorageFolderDto.md)
 - [CreateTemplateDto](docs/CreateTemplateDto.md)
 - [CreateTemplateResponseDto](docs/CreateTemplateResponseDto.md)
 - [CreateUserSignatureDto](docs/CreateUserSignatureDto.md)
@@ -242,7 +243,6 @@ All URIs are relative to *https://api.signvoy.com*
 - [DocumentAttachmentDto](docs/DocumentAttachmentDto.md)
 - [DocumentAttachmentsDto](docs/DocumentAttachmentsDto.md)
 - [DocumentDto](docs/DocumentDto.md)
-- [DocumentDtoPreviewPinsInner](docs/DocumentDtoPreviewPinsInner.md)
 - [DocumentDtoSendBlockersInner](docs/DocumentDtoSendBlockersInner.md)
 - [DocumentExternalReferenceDto](docs/DocumentExternalReferenceDto.md)
 - [DocumentRecipientDto](docs/DocumentRecipientDto.md)
@@ -283,6 +283,8 @@ All URIs are relative to *https://api.signvoy.com*
 - [StartIntegrationConnectDto](docs/StartIntegrationConnectDto.md)
 - [StartIntegrationConnectResponseDto](docs/StartIntegrationConnectResponseDto.md)
 - [StartPersonalStorageConnectDto](docs/StartPersonalStorageConnectDto.md)
+- [StorageFolderDto](docs/StorageFolderDto.md)
+- [StorageFolderListingDto](docs/StorageFolderListingDto.md)
 - [StorageImportEntryDto](docs/StorageImportEntryDto.md)
 - [StorageImportListingDto](docs/StorageImportListingDto.md)
 - [StorageImportPolicyDto](docs/StorageImportPolicyDto.md)
@@ -331,13 +333,6 @@ Authentication schemes defined for the API:
 
 
 - **Type**: HTTP Bearer Token authentication (Clerk JWT)
-<a id="workspace-id"></a>
-#### workspace-id
-
-
-- **Type**: API key
-- **API key parameter name**: `X-Workspace-Id`
-- **Location**: HTTP header
 
 ## About
 

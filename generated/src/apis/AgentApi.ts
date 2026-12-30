@@ -56,10 +56,6 @@ export class AgentApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/agent/chat`;
 
@@ -104,10 +100,6 @@ export class AgentApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/agent/sessions`;
 
@@ -159,10 +151,6 @@ export class AgentApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/agent/sessions/{id}`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -208,10 +196,6 @@ export class AgentApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/agent/detect-fields`;
 
@@ -256,10 +240,6 @@ export class AgentApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/agent/generate`;
 
@@ -311,10 +291,6 @@ export class AgentApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/agent/sessions/{id}`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -371,10 +347,6 @@ export class AgentApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/agent/sessions`;
 

@@ -35,8 +35,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new TemplateVersionsApi(config);
 
@@ -70,7 +68,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -106,8 +104,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new TemplateVersionsApi(config);
 
@@ -141,7 +137,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -177,8 +173,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new TemplateVersionsApi(config);
 
@@ -215,7 +209,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -253,8 +247,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new TemplateVersionsApi(config);
 
@@ -288,7 +280,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -324,8 +316,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new TemplateVersionsApi(config);
 
@@ -359,7 +349,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -397,8 +387,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new TemplateVersionsApi(config);
 
@@ -432,7 +420,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -470,8 +458,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new TemplateVersionsApi(config);
 
@@ -505,7 +491,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 
@@ -543,8 +529,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: clerk-jwt
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new TemplateVersionsApi(config);
 
@@ -578,7 +562,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt)
 
 ### HTTP request headers
 

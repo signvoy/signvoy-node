@@ -40,8 +40,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new WebhooksApi(config);
 
@@ -75,7 +73,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -113,8 +111,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new WebhooksApi(config);
 
@@ -148,7 +144,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -187,8 +183,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new WebhooksApi(config);
 
@@ -214,7 +208,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -254,8 +248,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new WebhooksApi(config);
 
@@ -289,7 +281,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -329,8 +321,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new WebhooksApi(config);
 
@@ -364,7 +354,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -402,8 +392,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new WebhooksApi(config);
 
@@ -437,7 +425,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -477,8 +465,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new WebhooksApi(config);
 
@@ -515,7 +501,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -555,8 +541,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new WebhooksApi(config);
 
@@ -590,7 +574,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 
@@ -628,8 +612,6 @@ async function example() {
     accessToken: "YOUR BEARER TOKEN",
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new WebhooksApi(config);
 
@@ -666,7 +648,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[clerk-jwt](../README.md#clerk-jwt), [api-key](../README.md#api-key)
 
 ### HTTP request headers
 

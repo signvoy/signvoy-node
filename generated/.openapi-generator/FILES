@@ -35,6 +35,7 @@ docs/CreateDocumentDtoSenderValuesValue.md
 docs/CreateDocumentRecipientDto.md
 docs/CreateEmbedSessionDto.md
 docs/CreateIntegrationBindingDto.md
+docs/CreateStorageFolderDto.md
 docs/CreateTemplateDto.md
 docs/CreateTemplateResponseDto.md
 docs/CreateUserSignatureDto.md
@@ -46,7 +47,6 @@ docs/DeclineDto.md
 docs/DocumentAttachmentDto.md
 docs/DocumentAttachmentsDto.md
 docs/DocumentDto.md
-docs/DocumentDtoPreviewPinsInner.md
 docs/DocumentDtoSendBlockersInner.md
 docs/DocumentExternalReferenceDto.md
 docs/DocumentRecipientDto.md
@@ -97,6 +97,8 @@ docs/SlackChannelDto.md
 docs/StartIntegrationConnectDto.md
 docs/StartIntegrationConnectResponseDto.md
 docs/StartPersonalStorageConnectDto.md
+docs/StorageFolderDto.md
+docs/StorageFolderListingDto.md
 docs/StorageImportEntryDto.md
 docs/StorageImportListingDto.md
 docs/StorageImportPolicyDto.md
@@ -190,6 +192,7 @@ src/models/CreateDocumentDtoSenderValuesValue.ts
 src/models/CreateDocumentRecipientDto.ts
 src/models/CreateEmbedSessionDto.ts
 src/models/CreateIntegrationBindingDto.ts
+src/models/CreateStorageFolderDto.ts
 src/models/CreateTemplateDto.ts
 src/models/CreateTemplateResponseDto.ts
 src/models/CreateUserSignatureDto.ts
@@ -201,7 +204,6 @@ src/models/DeclineDto.ts
 src/models/DocumentAttachmentDto.ts
 src/models/DocumentAttachmentsDto.ts
 src/models/DocumentDto.ts
-src/models/DocumentDtoPreviewPinsInner.ts
 src/models/DocumentDtoSendBlockersInner.ts
 src/models/DocumentExternalReferenceDto.ts
 src/models/DocumentRecipientDto.ts
@@ -242,6 +244,8 @@ src/models/SlackChannelDto.ts
 src/models/StartIntegrationConnectDto.ts
 src/models/StartIntegrationConnectResponseDto.ts
 src/models/StartPersonalStorageConnectDto.ts
+src/models/StorageFolderDto.ts
+src/models/StorageFolderListingDto.ts
 src/models/StorageImportEntryDto.ts
 src/models/StorageImportListingDto.ts
 src/models/StorageImportPolicyDto.ts

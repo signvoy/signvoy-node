@@ -102,10 +102,6 @@ export class TemplateVersionsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/templates/{templateId}/draft`;
         urlPath = urlPath.replace('{templateId}', encodeURIComponent(String(requestParameters['templateId'])));
@@ -158,10 +154,6 @@ export class TemplateVersionsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/templates/{templateId}/draft/ensure`;
         urlPath = urlPath.replace('{templateId}', encodeURIComponent(String(requestParameters['templateId'])));
@@ -221,10 +213,6 @@ export class TemplateVersionsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/templates/{templateId}/versions/{versionId}`;
         urlPath = urlPath.replace('{templateId}', encodeURIComponent(String(requestParameters['templateId'])));
@@ -278,10 +266,6 @@ export class TemplateVersionsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/templates/{templateId}/draft`;
         urlPath = urlPath.replace('{templateId}', encodeURIComponent(String(requestParameters['templateId'])));
@@ -336,10 +320,6 @@ export class TemplateVersionsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/templates/{templateId}/versions`;
         urlPath = urlPath.replace('{templateId}', encodeURIComponent(String(requestParameters['templateId'])));
@@ -392,10 +372,6 @@ export class TemplateVersionsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/templates/{templateId}/draft/pdf-upload`;
         urlPath = urlPath.replace('{templateId}', encodeURIComponent(String(requestParameters['templateId'])));
@@ -450,10 +426,6 @@ export class TemplateVersionsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/templates/{templateId}/draft/publish`;
         urlPath = urlPath.replace('{templateId}', encodeURIComponent(String(requestParameters['templateId'])));
@@ -508,10 +480,6 @@ export class TemplateVersionsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/templates/{templateId}/draft`;
         urlPath = urlPath.replace('{templateId}', encodeURIComponent(String(requestParameters['templateId'])));

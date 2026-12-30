@@ -30,8 +30,6 @@ async function example() {
   const config = new Configuration({ 
     // Configure HTTP bearer authorization: api-key
     accessToken: "YOUR BEARER TOKEN",
-    // To configure API key authorization: workspace-id
-    apiKey: "YOUR API KEY",
   });
   const api = new EmbedApi(config);
 
@@ -65,7 +63,7 @@ example().catch(console.error);
 
 ### Authorization
 
-[api-key](../README.md#api-key), [workspace-id](../README.md#workspace-id)
+[api-key](../README.md#api-key)
 
 ### HTTP request headers
 

@@ -1,28 +1,24 @@
 
-# DocumentDtoPreviewPinsInner
+# CreateStorageFolderDto
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`id` | string
-`recipientKey` | string
-`x` | number
-`y` | number
+`name` | string
+`parentId` | string
 
 ## Example
 
 ```typescript
-import type { DocumentDtoPreviewPinsInner } from '@signvoy/node'
+import type { CreateStorageFolderDto } from '@signvoy/node'
 
 // TODO: Update the object below with actual values
 const example = {
-  "id": null,
-  "recipientKey": null,
-  "x": null,
-  "y": null,
-} satisfies DocumentDtoPreviewPinsInner
+  "name": Signed contracts,
+  "parentId": null,
+} satisfies CreateStorageFolderDto
 
 console.log(example)
 
@@ -31,7 +27,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as DocumentDtoPreviewPinsInner
+const exampleParsed = JSON.parse(exampleJSON) as CreateStorageFolderDto
 console.log(exampleParsed)
 ```
 

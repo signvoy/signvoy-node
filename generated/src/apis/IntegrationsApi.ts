@@ -29,6 +29,11 @@ import {
     CreateIntegrationBindingDtoToJSON,
 } from '../models/CreateIntegrationBindingDto';
 import {
+    type CreateStorageFolderDto,
+    CreateStorageFolderDtoFromJSON,
+    CreateStorageFolderDtoToJSON,
+} from '../models/CreateStorageFolderDto';
+import {
     type GoogleDrivePickerSessionDto,
     GoogleDrivePickerSessionDtoFromJSON,
     GoogleDrivePickerSessionDtoToJSON,
@@ -73,6 +78,16 @@ import {
     StartIntegrationConnectResponseDtoFromJSON,
     StartIntegrationConnectResponseDtoToJSON,
 } from '../models/StartIntegrationConnectResponseDto';
+import {
+    type StorageFolderDto,
+    StorageFolderDtoFromJSON,
+    StorageFolderDtoToJSON,
+} from '../models/StorageFolderDto';
+import {
+    type StorageFolderListingDto,
+    StorageFolderListingDtoFromJSON,
+    StorageFolderListingDtoToJSON,
+} from '../models/StorageFolderListingDto';
 import {
     type StorageImportListingDto,
     StorageImportListingDtoFromJSON,
@@ -146,6 +161,17 @@ export interface IntegrationsCreateDrivePickerSessionRequest {
     id: string;
 }
 
+export interface IntegrationsCreateStorageFolderRequest {
+    /**
+     * OneDrive, Dropbox or Box connection ID
+     */
+    id: string;
+    /**
+     * 
+     */
+    createStorageFolderDto: CreateStorageFolderDto;
+}
+
 export interface IntegrationsDeleteBindingRequest {
     /**
      * Binding ID
@@ -180,6 +206,21 @@ export interface IntegrationsListSlackChannelsRequest {
      * Slack connection ID
      */
     id: string;
+}
+
+export interface IntegrationsListStorageFoldersRequest {
+    /**
+     * OneDrive, Dropbox or Box connection ID
+     */
+    id: string;
+    /**
+     * Folder to look inside, an `id` from a previous listing. Omit for the top of the account.
+     */
+    folderId?: string;
+    /**
+     * `nextCursor` of the previous page, sent with the same `folderId`.
+     */
+    cursor?: string;
 }
 
 export interface IntegrationsListTeamsChannelsRequest {
@@ -300,10 +341,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/oauth/complete`;
 
@@ -317,7 +354,7 @@ export class IntegrationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Called by the web `/oauth/callback` page with the provider\'s `code` and `state`. The workspace comes from the signed state, not the `X-Workspace-Id` header. The state also says whether this is a workspace connection or a person\'s own storage connection; for the latter `workspaceId` and `connection` are null and `personal` is true. Signed-in users only; API keys get 403.
+     * Called by the web `/oauth/callback` page with the provider\'s `code` and `state`. The workspace comes from the signed state. The state also says whether this is a workspace connection or a person\'s own storage connection; for the latter `workspaceId` and `connection` are null and `personal` is true. Signed-in users only; API keys get 403.
      * Finish connecting a provider
      */
     async integrationsCompleteRaw(requestParameters: IntegrationsCompleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CompleteIntegrationConnectResponseDto>> {
@@ -328,7 +365,7 @@ export class IntegrationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Called by the web `/oauth/callback` page with the provider\'s `code` and `state`. The workspace comes from the signed state, not the `X-Workspace-Id` header. The state also says whether this is a workspace connection or a person\'s own storage connection; for the latter `workspaceId` and `connection` are null and `personal` is true. Signed-in users only; API keys get 403.
+     * Called by the web `/oauth/callback` page with the provider\'s `code` and `state`. The workspace comes from the signed state. The state also says whether this is a workspace connection or a person\'s own storage connection; for the latter `workspaceId` and `connection` are null and `personal` is true. Signed-in users only; API keys get 403.
      * Finish connecting a provider
      */
     async integrationsComplete(requestParameters: IntegrationsCompleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CompleteIntegrationConnectResponseDto> {
@@ -376,10 +413,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/{provider}/connect`;
         urlPath = urlPath.replace('{provider}', encodeURIComponent(String(requestParameters['provider'])));
@@ -446,10 +479,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/bindings`;
 
@@ -513,10 +542,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/connections/{id}/google-drive/picker`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -546,6 +571,79 @@ export class IntegrationsApi extends runtime.BaseAPI {
      */
     async integrationsCreateDrivePickerSession(requestParameters: IntegrationsCreateDrivePickerSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GoogleDrivePickerSessionDto> {
         const response = await this.integrationsCreateDrivePickerSessionRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for integrationsCreateStorageFolder without sending the request
+     */
+    async integrationsCreateStorageFolderRequestOpts(requestParameters: IntegrationsCreateStorageFolderRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling integrationsCreateStorageFolder().'
+            );
+        }
+
+        if (requestParameters['createStorageFolderDto'] == null) {
+            throw new runtime.RequiredError(
+                'createStorageFolderDto',
+                'Required parameter "createStorageFolderDto" was null or undefined when calling integrationsCreateStorageFolder().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/integrations/connections/{id}/folders`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateStorageFolderDtoToJSON(requestParameters['createStorageFolderDto']),
+        };
+    }
+
+    /**
+     * Creates a folder in the connected OneDrive, Dropbox or Box account while an admin chooses where signed documents are saved. A folder that already has the name is returned instead. Signed-in users only; API keys get 403.
+     * Create a folder in a connected storage account
+     */
+    async integrationsCreateStorageFolderRaw(requestParameters: IntegrationsCreateStorageFolderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageFolderDto>> {
+        const requestOptions = await this.integrationsCreateStorageFolderRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StorageFolderDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Creates a folder in the connected OneDrive, Dropbox or Box account while an admin chooses where signed documents are saved. A folder that already has the name is returned instead. Signed-in users only; API keys get 403.
+     * Create a folder in a connected storage account
+     */
+    async integrationsCreateStorageFolder(requestParameters: IntegrationsCreateStorageFolderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageFolderDto> {
+        const response = await this.integrationsCreateStorageFolderRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -580,10 +678,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/bindings/{id}`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -646,10 +740,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/connections/{id}`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -705,10 +795,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations`;
 
@@ -776,10 +862,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/jobs`;
 
@@ -842,10 +924,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/connections/{id}/slack/channels`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -875,6 +953,77 @@ export class IntegrationsApi extends runtime.BaseAPI {
      */
     async integrationsListSlackChannels(requestParameters: IntegrationsListSlackChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<SlackChannelDto>> {
         const response = await this.integrationsListSlackChannelsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for integrationsListStorageFolders without sending the request
+     */
+    async integrationsListStorageFoldersRequestOpts(requestParameters: IntegrationsListStorageFoldersRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling integrationsListStorageFolders().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['folderId'] != null) {
+            queryParameters['folderId'] = requestParameters['folderId'];
+        }
+
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("clerk-jwt", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/integrations/connections/{id}/folders`;
+        urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Folders of the connected OneDrive, Dropbox or Box account, one level at a time, so an admin can choose where signed documents are saved. Google Drive uses its own picker. Signed-in users only; API keys get 403.
+     * List folders of a connected storage account
+     */
+    async integrationsListStorageFoldersRaw(requestParameters: IntegrationsListStorageFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageFolderListingDto>> {
+        const requestOptions = await this.integrationsListStorageFoldersRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StorageFolderListingDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Folders of the connected OneDrive, Dropbox or Box account, one level at a time, so an admin can choose where signed documents are saved. Google Drive uses its own picker. Signed-in users only; API keys get 403.
+     * List folders of a connected storage account
+     */
+    async integrationsListStorageFolders(requestParameters: IntegrationsListStorageFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageFolderListingDto> {
+        const response = await this.integrationsListStorageFoldersRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -920,10 +1069,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/connections/{id}/teams/channels`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -987,10 +1132,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/connections/{id}/teams/teams`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -1054,10 +1195,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/jobs/{id}/retry`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -1121,10 +1258,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/bindings/{id}/test`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -1197,10 +1330,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/bindings/{id}`;
         urlPath = urlPath.replace('{id}', encodeURIComponent(String(requestParameters['id'])));
@@ -1250,10 +1379,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/import/google_drive/picker`;
 
@@ -1301,10 +1426,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/import/policy`;
 
@@ -1368,10 +1489,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/import/{provider}/file`;
         urlPath = urlPath.replace('{provider}', encodeURIComponent(String(requestParameters['provider'])));
@@ -1440,10 +1557,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/import/{provider}/files`;
         urlPath = urlPath.replace('{provider}', encodeURIComponent(String(requestParameters['provider'])));
@@ -1492,10 +1605,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/import/sources`;
 
@@ -1552,10 +1661,6 @@ export class IntegrationsApi extends runtime.BaseAPI {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
             }
         }
-        if (this.configuration && this.configuration.apiKey) {
-            headerParameters["X-Workspace-Id"] = await this.configuration.apiKey("X-Workspace-Id"); // workspace-id authentication
-        }
-
 
         let urlPath = `/v1/integrations/import/policy`;
 

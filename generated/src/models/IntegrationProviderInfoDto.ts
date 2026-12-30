@@ -55,7 +55,7 @@ export interface IntegrationProviderInfoDto {
      */
     waitingJobCount: number;
     /**
-     * Google Drive only: whether admins can choose an existing folder with the Google Picker
+     * Storage providers only: whether admins can choose an existing folder to save into
      */
     folderPicker: boolean;
 }

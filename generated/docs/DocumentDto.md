@@ -31,7 +31,6 @@ Name | Type
 `externalReference` | [DocumentExternalReferenceDto](DocumentExternalReferenceDto.md)
 `senderValues` | { [key: string]: string; }
 `recipients` | [Array&lt;DocumentRecipientDto&gt;](DocumentRecipientDto.md)
-`previewPins` | [Array&lt;DocumentDtoPreviewPinsInner&gt;](DocumentDtoPreviewPinsInner.md)
 `sendBlockers` | [Array&lt;DocumentDtoSendBlockersInner&gt;](DocumentDtoSendBlockersInner.md)
 
 ## Example
@@ -66,7 +65,6 @@ const example = {
   "externalReference": null,
   "senderValues": {"monthly_fee":"2500"},
   "recipients": null,
-  "previewPins": null,
   "sendBlockers": null,
 } satisfies DocumentDto
 
